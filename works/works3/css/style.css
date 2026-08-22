@@ -1,0 +1,65 @@
+/* --- Global Styles --- */
+body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background-color: #FDFBF8;
+    color: #4a4a4a;
+}
+
+/* --- Components --- */
+.brand-logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.font-handwritten {
+    font-family: 'Klee One', cursive;
+}
+
+/* --- Hero Section --- */
+.hero-bg {
+    background-size: cover; /* 画像の比率を保ったまま全体を覆うように変更 */
+    background-position: center center;
+    transition: opacity 0.5s ease-in-out;
+    animation: pan-image 40s linear infinite;
+}
+
+@keyframes pan-image {
+    0%   { background-position: 0% 50%; }   /* 左中央 */
+    25%  { background-position: 50% 100%; }  /* 下中央 */
+    50%  { background-position: 100% 50%; }  /* 右中央 */
+    75%  { background-position: 50% 0%; }    /* 上中央 */
+    100% { background-position: 0% 50%; }   /* 左中央に戻る */
+}
+/* --- GOODS Section --- */
+
+/* --- Animations --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- YouTube Responsive Container --- */
+.responsive-iframe-container {
+    position: relative;
+    overflow: hidden;
+    padding-top: 37.04%; /* 縦横比を調整 (高さ100px / 幅270px) */
+    width: 100%;
+    max-width: 270px; /* コンテナの最大幅を270pxに設定 */
+}
+
+.responsive-iframe-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+

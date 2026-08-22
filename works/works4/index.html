@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILK Cafe Code - 癒しと幸福の空間</title>
+    <!-- ファビコンを追加 -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FDFBF8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='80' font-family='Playfair Display, serif' fill='%234A4035'%3EM%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Playfair Displayフォントを追加 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /*
+          カスタムフォントの読み込み設定
+          「P22 Stickley Pro Headline」のような商用フォントを使用するには、
+          フォントのライセンスを購入し、フォントファイルをサーバーにアップロードする必要があります。
+          その後、以下の@font-faceルールでフォントを読み込みます。
+          src: url('/path/to/your/fontfile.woff2') format('woff2'); のパスは実際のファイルの場所に合わせてください。
+        */
+        /*
+        @font-face {
+            font-family: 'P22 Stickley Pro Headline';
+            src: url('/fonts/P22StickleyPro-Headline.woff2') format('woff2'),
+                 url('/fonts/P22StickleyPro-Headline.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+        */
+
+        /* Interを基本フォントとし、日本語部分はNoto Sans JPで表示 */
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF8; /* 全体の背景色を優しいクリーム色に */
+            /* 背景に縦線を追加（間隔を80pxに変更） */
+            background-image: repeating-linear-gradient(to right, #EAE5DC, #EAE5DC 1px, transparent 1px, transparent 80px);
+        }
+        /* セリフ体の見出し用にフォントファミリーを定義 */
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* カスタムヘッドラインフォントのクラス */
+        .font-custom-headline {
+            /* 指定のフォントを優先し、利用できない場合はPlayfair Displayで表示 */
+            font-family: 'P22 Stickley Pro Headline', 'Playfair Display', serif;
+        }
+        /* チラシの雰囲気に合わせたカスタムカラー */
+        .custom-beige { background-color: #F5F1E9; }
+        .custom-brown { color: #6F6051; }
+        .custom-dark-brown { color: #4A4035; }
+        .custom-border-color { border-color: #EAE5DC; }
+
+        /* ヒーローセクションの背景画像アニメーション */
+        .hero-section {
+            position: relative;
+            overflow: hidden; /* はみ出した画像を隠す */
+        }
+        .hero-section-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            /* ケン・バーンズエフェクト（ズーム＆パンアニメーション） */
+            animation: kenburns-pan-zoom 20s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        /* ズーム＆パンアニメーションのキーフレーム */
+        @keyframes kenburns-pan-zoom {
+            0% {
+                transform: scale(1.1) translateX(-5%);
+            }
+            100% {
+                transform: scale(1.1) translateX(5%);
+            }
+        }
+        .hero-clipped {
+            -webkit-clip-path: url(#hero-clip-path);
+            clip-path: url(#hero-clip-path);
+        }
+    </style>
+</head>
+<body class="text-custom-dark-brown">
+    <!-- SVGクリップパス定義 -->
+    <svg class="absolute w-0 h-0">
+        <defs>
+            <clipPath id="hero-clip-path" clipPathUnits="objectBoundingBox">
+                <path d="M 0,0 L 1,0 L 1,0.89 C 0.91,0.96 0.84,0.89 0.76,0.94 C 0.68,0.99 0.61,0.89 0.5,0.93 C 0.39,0.97 0.32,0.9 0.23,0.95 C 0.14,1 0.07,0.93 0,0.9 L 0,0 Z"></path>
+            </clipPath>
+        </defs>
+    </svg>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section class="hero-section hero-clipped relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white">
+            <div class="hero-section-background"></div>
+            <!-- 可読性のためのオーバーレイ -->
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <div class="relative z-20 p-4">
+                <h2 class="text-5xl md:text-7xl font-custom-headline leading-tight mb-6" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6);">
+                    MILK Cafe Code
+                </h2>
+                <p class="text-base md:text-lg mb-10 tracking-widest" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">
+                    ♦ 2030.12.14 [Thu] OPEN ♦
+                </p>
+                <p class="text-xl md:text-2xl" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">
+                    「日々の暮らしに癒しと幸福を。」
+                </p>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section class="pt-24 md:pt-32 pb-16 md:pb-24" style="margin-top: -10vh;">
+            <div class="container mx-auto px-6 md:px-8 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold custom-brown">Information</h3>
+                    <p class="text-gray-500 mt-2">店舗のご案内</p>
+                </div>
+
+                <div class="rounded-xl shadow-lg p-8 md:p-12 mb-16" style="background-image: url('https://images.unsplash.com/photo-1634021345195-23f14502f65f?q=80&w=2070&auto=format&fit=crop'); background-color: #F6F3EE; background-size: cover; background-position: center;">
+                    <div class="space-y-6">
+                        <!-- 営業時間 -->
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mr-4 mt-1">
+                                <svg class="w-6 h-6 custom-brown" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">営業時間</h4>
+                                <p class="text-lg custom-dark-brown">10:00 〜 19:00</p>
+                                <p class="text-sm text-gray-500 mt-1">定休日: 水曜日</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 住所 -->
+                        <div class="border-t custom-border-color my-4"></div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mr-4 mt-1">
+                                <svg class="w-6 h-6 custom-brown" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">アクセス</h4>
+                                <p class="text-lg custom-dark-brown">北海道函館市末広町20</p>
+                            </div>
+                        </div>
+
+                        <!-- 連絡先 -->
+                        <div class="border-t custom-border-color my-4"></div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mr-4 mt-1">
+                                <svg class="w-6 h-6 custom-brown" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">お問い合わせ</h4>
+                                <p class="text-lg custom-dark-brown">01-2345-6789</p>
+                                <a href="#" class="text-sm text-blue-600 hover:underline">www.milkcafecode.co.jp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 画像ギャラリー -->
+                <div class="grid grid-cols-3 gap-0 rounded-lg shadow-lg overflow-hidden">
+                    <div class="overflow-hidden">
+                        <img src="images/gallery01.jpg" alt="おしゃれなブランチプレート" class="w-full h-64 object-cover transform hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="overflow-hidden">
+                        <img src="images/gallery02.jpg" alt="美しいラテアート" class="w-full h-64 object-cover transform hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="overflow-hidden">
+                        <img src="images/gallery03.jpg" alt="美味しそうなイチゴのケーキ" class="w-full h-64 object-cover transform hover:scale-110 transition-transform duration-300">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- マップセクション -->
+        <section class="py-16 md:py-24 bg-white">
+             <div class="container mx-auto px-6 md:px-8 max-w-[600px]">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold custom-brown">Map</h3>
+                    <p class="text-gray-500 mt-2">アクセスマップ</p>
+                </div>
+                <div class="h-[300px] rounded-xl overflow-hidden shadow-lg border-4 custom-border-color">
+                     <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2994.55395113458!2d140.7103683766698!3d41.76670897125398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f9e59d5e7a33633%3A0x33b5c38f44c6c100!2z44CSMDQwLTAwNTMg5YyX5rW36YGT5Z-O5a2Q5biC5pyo5bqD55S677yS77yQ!5e0!3m2!1sja!2sjp!4v1722842933618!5m2!1sja!2sjp" 
+                        class="w-full h-full" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="py-8">
+        <div class="container mx-auto text-center text-gray-500">
+            <p class="font-bold text-lg custom-brown mb-2">MILK Cafe Code</p>
+            <p class="text-sm">&copy; 2030 MILK Cafe Code. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

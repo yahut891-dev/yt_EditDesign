@@ -1,0 +1,96 @@
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #F0F9FF; /* 全体の背景を薄い水色に */
+}
+.font-mplus {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+}
+.font-handwritten {
+    font-family: 'Yuji Syuku', serif;
+}
+/* ヒーローセクションの新しい背景スタイル */
+.hero-background {
+    position: relative;
+    background-image: url('../images/compass-bg.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #4cd2c7; 
+}
+.hero-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0); /* 暗めのオーバーレイ */
+    z-index: 1;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.cta-button {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cta-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(13, 148, 136, 0.4); /* 影の色をグリーン系に */
+}
+.wave {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+.wave svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 120px;
+}
+.wave.wave-bottom {
+    bottom: -1px;
+    transform: rotate(180deg);
+}
+.wave.wave-top {
+    top: -1px;
+}
+.faq-item .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+}
+.faq-item.open .answer {
+    max-height: 200px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+.faq-item .icon {
+    transition: transform 0.3s ease;
+}
+.faq-item.open .icon {
+    transform: rotate(45deg);
+}
+.dotted-bg {
+    background-image: radial-gradient(#cce7f0 1px, transparent 1px); /* ドットの色を水色系に */
+    background-size: 16px 16px;
+}
+.highlight {
+    position: relative;
+    display: inline-block;
+}
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: -5px;
+    right: -5px;
+    height: 15px;
+    background-color: #a7f3d0;
+    opacity: 0.8;
+    z-index: -1;
+    transform: skew(-15deg);
+}

@@ -1,0 +1,533 @@
+:root {
+    --gs-wine: #6b1f24;
+    --gs-wine-dark: #4a1418;
+    --gs-cream: #faf6ef;
+    --gs-tint: #f4ede1;
+    --gs-gold: #b8925a;
+    --gs-text: #2b2521;
+    --gs-gray: #6f665c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: var(--gs-cream);
+    color: var(--gs-text);
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.gs-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ヘッダー */
+.gs-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gs-header.is-scrolled {
+    background-color: rgba(250, 246, 239, 0.95);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.gs-header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gs-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.gs-header.is-scrolled .gs-logo {
+    color: var(--gs-wine);
+}
+
+.gs-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.gs-nav a {
+    color: #f2e9e9;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    transition: color 0.2s ease;
+}
+
+.gs-header.is-scrolled .gs-nav a {
+    color: var(--gs-text);
+}
+
+.gs-nav a:hover {
+    color: var(--gs-gold);
+}
+
+.gs-nav-cta {
+    border: 1px solid #fff;
+    color: #fff !important;
+    padding: 9px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.gs-header.is-scrolled .gs-nav-cta {
+    border-color: var(--gs-wine);
+    color: var(--gs-wine) !important;
+}
+
+.gs-nav-cta:hover {
+    background-color: var(--gs-wine);
+    border-color: var(--gs-wine);
+    color: #fff !important;
+}
+
+.gs-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.gs-menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+.gs-header.is-scrolled .gs-menu-btn span {
+    background-color: var(--gs-wine);
+}
+
+.gs-mobile-nav {
+    display: none;
+    flex-direction: column;
+    background-color: var(--gs-cream);
+    padding: 8px 24px 20px;
+}
+
+.gs-mobile-nav a {
+    color: var(--gs-text);
+    text-decoration: none;
+    padding: 13px 0;
+    border-bottom: 1px solid #e6dcca;
+    font-size: 14px;
+}
+
+.gs-mobile-nav.is-open {
+    display: flex;
+}
+
+/* ヒーロー */
+.gs-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.gs-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+}
+
+.gs-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(30,15,15,0.55) 0%, rgba(30,15,15,0.35) 45%, rgba(30,15,15,0.75) 100%);
+}
+
+.gs-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    padding: 0 24px;
+}
+
+.gs-hero-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    letter-spacing: 0.15em;
+    font-size: 1.1rem;
+    color: #ecd9b8;
+    margin: 0 0 22px;
+}
+
+.gs-hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1.5;
+    margin: 0 0 26px;
+}
+
+.gs-hero-lead {
+    font-size: 14px;
+    color: #f0e8e8;
+    margin: 0;
+}
+
+.gs-scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: #eee;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+}
+
+/* ボタン */
+.gs-btn {
+    display: inline-block;
+    padding: 15px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.gs-btn-primary {
+    background-color: var(--gs-wine);
+    color: #fff;
+    border: 1px solid var(--gs-wine);
+}
+
+.gs-btn-primary:hover {
+    background-color: var(--gs-wine-dark);
+    border-color: var(--gs-wine-dark);
+}
+
+.gs-btn-outline-light {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.gs-btn-outline-light:hover {
+    background-color: #fff;
+    color: var(--gs-wine);
+    border-color: #fff;
+}
+
+/* セクション共通 */
+.gs-section {
+    padding: 100px 0;
+}
+
+.gs-section--tint {
+    background-color: var(--gs-tint);
+}
+
+.gs-section--dark {
+    background-color: var(--gs-wine-dark);
+    color: #fff;
+    text-align: center;
+}
+
+.gs-en-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    font-size: 1.05rem;
+    color: var(--gs-gold);
+    margin: 0 0 12px;
+}
+
+.gs-en-label--light {
+    color: #ecd9b8;
+}
+
+.gs-section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 600;
+    font-size: 1.9rem;
+    line-height: 1.5;
+    margin: 0 0 22px;
+    color: var(--gs-text);
+}
+
+.gs-section-title--light {
+    color: #fff;
+}
+
+.gs-body {
+    color: #4a4038;
+    font-size: 14px;
+    margin: 0 0 16px;
+}
+
+.gs-body--light {
+    color: #eee0e0;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* コンセプト */
+.gs-concept {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.gs-concept-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* ランチ・ディナー */
+.gs-menu-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.gs-menu-block--reverse {
+    direction: rtl;
+}
+
+.gs-menu-block--reverse > * {
+    direction: ltr;
+}
+
+.gs-menu-image img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.gs-menu-price-list {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #ddd0ba;
+}
+
+.gs-menu-price-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    padding: 8px 0;
+    color: var(--gs-text);
+}
+
+.gs-menu-price-list li span:last-child {
+    color: var(--gs-wine);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+/* アニバーサリー */
+.gs-anniversary {
+    max-width: 620px;
+}
+
+/* ギャラリー */
+.gs-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.gs-gallery-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* アクセス */
+.gs-access {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.gs-access-list {
+    margin: 0 0 30px;
+}
+
+.gs-access-list > div {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e6dcca;
+    font-size: 13.5px;
+}
+
+.gs-access-list dt {
+    color: var(--gs-gray);
+}
+
+.gs-access-list dd {
+    margin: 0;
+    color: var(--gs-text);
+}
+
+.gs-access-note {
+    font-size: 12px;
+    color: var(--gs-gray);
+    margin: 18px 0 0;
+}
+
+.gs-access-map svg {
+    width: 100%;
+    border-radius: 2px;
+}
+
+/* フッター */
+.gs-footer {
+    background-color: var(--gs-wine-dark);
+    color: #e8dede;
+    text-align: center;
+    padding: 50px 24px 30px;
+}
+
+.gs-footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    margin: 0 0 20px;
+}
+
+.gs-footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.gs-footer-nav a {
+    color: #e8dede;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.gs-footer-nav a:hover {
+    color: var(--gs-gold);
+}
+
+.gs-footer-copy {
+    font-size: 11px;
+    color: #b8a5a5;
+    margin: 0;
+}
+
+/* スクロールで登場するアニメーション */
+.gs-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.gs-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* レスポンシブ */
+@media (max-width: 900px) {
+    .gs-nav,
+    .gs-nav-cta {
+        display: none;
+    }
+    .gs-menu-btn {
+        display: flex;
+    }
+    .gs-hero-title {
+        font-size: 2.1rem;
+    }
+    .gs-concept,
+    .gs-menu-block,
+    .gs-access {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .gs-menu-block--reverse {
+        direction: ltr;
+    }
+    .gs-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gs-section {
+        padding: 60px 0;
+    }
+    .gs-hero-title {
+        font-size: 1.8rem;
+    }
+    .gs-section-title {
+        font-size: 1.5rem;
+    }
+    .gs-access-list > div {
+        grid-template-columns: 80px 1fr;
+    }
+}

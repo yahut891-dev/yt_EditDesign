@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ITパスポート チャレンジ（オフライン版）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-size='42' font-family='Arial, sans-serif' font-weight='700' fill='%23fff'%3EIT%3C/text%3E%3C/svg%3E">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; }
+    .screen { display:none; }
+    .screen.active { display:block; }
+    .feature-card, .category-btn, .quiz-choice-btn, .back-to-home, .main-btn { cursor:pointer; }
+    .quiz-choice-btn.correct { background:#16a34a !important; color:white !important; }
+    .quiz-choice-btn.incorrect { background:#dc2626 !important; color:white !important; }
+    .main-btn { background:#2563eb; color:#fff; padding:.5rem 1rem; border-radius:.5rem; }
+    .secondary-btn { background:#e2e8f0; padding:.4rem .8rem; border-radius:.5rem; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+  <div id="app" class="max-w-4xl mx-auto p-4 md:p-6">
+
+    <!-- ローディング画面 -->
+    <div id="loading-screen" class="fixed inset-0 bg-white/90 flex items-center justify-center z-50">
+      <p class="text-lg font-semibold text-slate-700">準備中...</p>
+    </div>
+
+    <!-- オフライン警告 -->
+    <div id="offline-warning" class="hidden bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-4 rounded-md">
+      <p class="font-bold">オフラインモード</p>
+      <p>進捗はブラウザに保存されます。</p>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold text-blue-600">ITパスポート チャレンジ</h1>
+      <div id="user-info" class="text-xs text-slate-500">オフライン</div>
+    </header>
+
+    <!-- ホーム -->
+    <main>
+      <section id="home-screen" class="screen">
+        <div class="bg-white p-6 rounded-xl shadow-lg mb-6">
+          <h2 class="text-xl font-bold mb-2">学習ダッシュボード</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><canvas id="progress-chart" height="120"></canvas></div>
+            <div class="flex flex-col justify-center space-y-3">
+              <div class="p-4 bg-slate-50 rounded-lg"><p class="text-sm text-slate-500">総学習問題数</p><p id="total-questions-stat" class="text-2xl font-bold">0 問</p></div>
+              <div class="p-4 bg-slate-50 rounded-lg"><p class="text-sm text-slate-500">総合正答率</p><p id="overall-accuracy-stat" class="text-2xl font-bold">0 %</p></div>
+              <button id="reset-progress" class="secondary-btn">正答率リセット</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="feature-card bg-white p-6 rounded-xl shadow-lg" data-screen="quiz-menu-screen"><h3 class="font-bold text-lg">一問一答クイズ</h3></div>
+          <div class="feature-card bg-white p-6 rounded-xl shadow-lg" data-screen="exam-start-screen"><h3 class="font-bold text-lg">模擬試験</h3></div>
+          <div class="feature-card bg-white p-6 rounded-xl shadow-lg" data-screen="year-exam-screen"><h3 class="font-bold text-lg">出題年別 模擬試験</h3></div>
+          <div class="feature-card bg-white p-6 rounded-xl shadow-lg" data-screen="review-notes-screen"><h3 class="font-bold text-lg">復習ノート</h3></div>
+          <div class="feature-card bg-white p-6 rounded-xl shadow-lg" data-screen="glossary-screen"><h3 class="font-bold text-lg">用語集</h3></div>
+          <div class="feature-card bg-white p-6 rounded-xl shadow-lg" data-screen="ai-chat-screen"><h3 class="font-bold text-lg">AIに質問</h3></div>
+        </div>
+      </section>
+
+      <!-- クイズメニュー -->
+      <section id="quiz-menu-screen" class="screen">
+        <button class="back-to-home mb-4 text-blue-600">&larr; ホーム</button>
+        <h2 class="text-2xl font-bold mb-4">一問一答クイズ</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button class="category-btn main-btn" data-category="ストラテジ系">ストラテジ系</button>
+          <button class="category-btn main-btn" data-category="マネジメント系">マネジメント系</button>
+          <button class="category-btn main-btn" data-category="テクノロジ系">テクノロジ系</button>
+          <button class="category-btn col-span-1 md:col-span-3 main-btn bg-indigo-600" data-category="ランダム">ランダム</button>
+        </div>
+      </section>
+
+      <!-- 模擬試験 -->
+      <section id="exam-start-screen" class="screen">
+        <button class="back-to-home mb-4 text-blue-600">&larr; ホーム</button>
+        <h2 class="text-2xl font-bold mb-4">模擬試験</h2>
+        <input id="exam-count" type="number" min="1" max="50" value="10" class="border p-2 rounded mb-4"/>
+        <button id="start-exam-btn" class="main-btn">模擬試験開始</button>
+      </section>
+
+      <!-- 出題年別模擬試験 -->
+      <section id="year-exam-screen" class="screen">
+        <button class="back-to-home mb-4 text-blue-600">&larr; ホーム</button>
+        <h2 class="text-2xl font-bold mb-4">出題年別 模擬試験</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <button class="year-exam-btn main-btn" data-year="2020">2020年</button>
+          <button class="year-exam-btn main-btn" data-year="2021">2021年</button>
+          <button class="year-exam-btn main-btn" data-year="2022">2022年</button>
+          <button class="year-exam-btn main-btn" data-year="2023">2023年</button>
+          <button class="year-exam-btn main-btn" data-year="2024">2024年</button>
+        </div>
+      </section>
+
+      <!-- クイズ/試験画面 -->
+      <section id="challenge-screen" class="screen">
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <div class="flex justify-between mb-4">
+            <div id="challenge-progress"></div>
+            <div id="challenge-category" class="text-sm bg-blue-100 px-2 py-1 rounded"></div>
+          </div>
+          <p id="challenge-question-text" class="mb-4"></p>
+          <div id="challenge-choices-container" class="grid gap-2"></div>
+          <div id="challenge-explanation-container" class="mt-4 p-3 bg-slate-50 rounded hidden">
+            <p id="challenge-explanation-text"></p>
+          </div>
+          <div class="mt-6 text-right">
+            <button id="challenge-next-btn" class="main-btn mr-2 hidden">次の問題</button>
+            <button id="challenge-finish-btn" class="secondary-btn">終了</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 結果画面 -->
+      <section id="result-screen" class="screen">
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <h2 class="text-2xl font-bold mb-2">結果</h2>
+          <p id="result-summary" class="text-3xl font-bold my-4"></p>
+          <button class="main-btn back-to-home mt-6">ホーム</button>
+        </div>
+      </section>
+
+      <!-- 復習ノート -->
+      <section id="review-notes-screen" class="screen">
+        <button class="back-to-home mb-4 text-blue-600">&larr; ホーム</button>
+        <h2 class="text-2xl font-bold mb-4">復習ノート</h2>
+        <div id="review-notes-container"></div>
+      </section>
+
+      <!-- 用語集 -->
+      <section id="glossary-screen" class="screen">
+        <button class="back-to-home mb-4 text-blue-600">&larr; ホーム</button>
+        <h2 class="text-2xl font-bold mb-4">用語集</h2>
+        <input id="glossary-search" class="w-full border p-2 mb-4" placeholder="検索..."/>
+        <div id="glossary-list"></div>
+      </section>
+
+      <!-- AI質問 -->
+      <section id="ai-chat-screen" class="screen">
+        <button class="back-to-home mb-4 text-blue-600">&larr; ホーム</button>
+        <h2 class="text-2xl font-bold mb-4">AIに質問</h2>
+        <textarea id="ai-question" rows="3" class="w-full border p-3 mb-4" placeholder="質問を入力してください..."></textarea>
+        <button id="ask-ai-btn" class="main-btn">送信</button>
+        <div id="ai-answer" class="mt-4 p-3 bg-slate-50 rounded"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* サンプル問題 */
+    const QUESTIONS = [
+      { year:2020, category:'ストラテジ系', question:'SWOT分析に含まれる要素は？', choices:['強み・弱み・機会・脅威','資産・負債・収益・費用'], answer:'強み・弱み・機会・脅威', explanation:'内部要因と外部要因を整理する。' },
+      { year:2021, category:'マネジメント系', question:'アジャイル開発の特徴は？', choices:['短期間で反復','順序通り進める'], answer:'短期間で反復', explanation:'小サイクルで開発。' },
+      { year:2022, category:'テクノロジ系', question:'公開鍵暗号の特徴は？', choices:['異なる鍵を使用','同じ鍵を使用'], answer:'異なる鍵を使用', explanation:'公開鍵と秘密鍵を利用する。' }
+    ];
+
+    /* 用語集 */
+    const TERMS = [
+      {term:'AI',description:'人工知能。コンピュータに学習や推論を行わせる技術。'},
+      {term:'DNS',description:'ドメイン名とIPアドレスを対応させる仕組み。'},
+      {term:'SaaS',description:'ソフトウェアをインターネット経由で利用できる形態。'}
+    ];
+
+    let appState={total:0,correct:0,notes:[]};
+    let currentChallenge=null;
+
+    function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));}
+
+    function startChallenge(qs,cat=""){currentChallenge={questions:qs,index:0,answers:[],category:cat};showScreen('challenge-screen');displayQ();}
+    function displayQ(){
+      const q=currentChallenge.questions[currentChallenge.index];
+      document.getElementById('challenge-progress').textContent=`${currentChallenge.index+1} / ${currentChallenge.questions.length}`;
+      document.getElementById('challenge-category').textContent=currentChallenge.category||q.category;
+      document.getElementById('challenge-question-text').textContent=q.question;
+      const box=document.getElementById('challenge-choices-container');
+      box.innerHTML=q.choices.map(c=>`<button class="quiz-choice-btn">${c}</button>`).join('');
+      box.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(b,q));
+      document.getElementById('challenge-explanation-container').classList.add('hidden');
+      document.getElementById('challenge-next-btn').classList.add('hidden');
+    }
+    function answer(btn,q){
+      const correct=btn.textContent===q.answer;
+      currentChallenge.answers.push({q,correct});
+      btn.classList.add(correct?'correct':'incorrect');
+      document.getElementById('challenge-explanation-text').textContent=q.explanation;
+      document.getElementById('challenge-explanation-container').classList.remove('hidden');
+      document.getElementById('challenge-next-btn').classList.remove('hidden');
+      if(!correct){appState.notes.push(q);}
+    }
+    function nextQ(){
+      if(currentChallenge.index<currentChallenge.questions.length-1){currentChallenge.index++;displayQ();}
+      else{finish();}
+    }
+    function finish(){
+      appState.total+=currentChallenge.answers.length;
+      appState.correct+=currentChallenge.answers.filter(a=>a.correct).length;
+      showScreen("result-screen");
+      document.getElementById("result-summary").textContent=
+        `${currentChallenge.answers.filter(a => a.correct).length} / ${currentChallenge.answers.length} 正解`;
+    }
+
+    function renderNotes(){
+      const box=document.getElementById("review-notes-container");
+      box.innerHTML=appState.notes.map(n=>`<div class="p-2 border-b"><b>${n.question}</b><br><i>${n.explanation}</i></div>`).join('');
+    }
+
+    function renderGlossary(filter=""){
+      const box=document.getElementById("glossary-list");
+      const list=TERMS.filter(t=>t.term.includes(filter)||t.description.includes(filter));
+      box.innerHTML=list.map(t=>`<div class="p-2 border-b"><b>${t.term}</b>：${t.description}</div>`).join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("offline-warning").classList.remove("hidden");
+      showScreen("home-screen");
+      document.getElementById("loading-screen").style.display = "none";
+
+      document.querySelectorAll(".feature-card").forEach(btn=>{
+        btn.addEventListener("click",()=>{showScreen(btn.dataset.screen);if(btn.dataset.screen==="review-notes-screen")renderNotes();if(btn.dataset.screen==="glossary-screen")renderGlossary();});
+      });
+      document.querySelectorAll(".back-to-home").forEach(btn=>{
+        btn.addEventListener("click",()=>showScreen("home-screen"));
+      });
+
+      document.querySelectorAll(".category-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          let cat=btn.dataset.category;
+          let qs=(cat==="ランダム")?[...QUESTIONS]:QUESTIONS.filter(q=>q.category===cat);
+          startChallenge(qs,cat);
+        });
+      });
+
+      document.getElementById("start-exam-btn").addEventListener("click",()=>{
+        let n=parseInt(document.getElementById("exam-count").value)||5;
+        let qs=[...QUESTIONS].sort(()=>Math.random()-0.5).slice(0,n);
+        startChallenge(qs,"模擬試験");
+      });
+
+      document.querySelectorAll(".year-exam-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          let y=parseInt(btn.dataset.year);
+          let qs=QUESTIONS.filter(q=>q.year===y);
+          startChallenge(qs,`${y}年試験`);
+        });
+      });
+
+      document.getElementById("challenge-next-btn").addEventListener("click",nextQ);
+      document.getElementById("challenge-finish-btn").addEventListener("click",finish);
+
+      document.getElementById("glossary-search").addEventListener("input",e=>renderGlossary(e.target.value));
+
+      document.getElementById("ask-ai-btn").addEventListener("click",()=>{
+        const q=document.getElementById("ai-question").value.trim();
+        document.getElementById("ai-answer").textContent=q?`(AI応答サンプル) 「${q}」に関する説明は現在オフラインのため簡易表示です。`:"質問を入力してください。";
+      });
+
+      document.getElementById("reset-progress").addEventListener("click",()=>{
+        appState={total:0,correct:0,notes:[]};
+        alert("学習進捗をリセットしました。");
+      });
+    });
+  </script>
+</body>
+</html>

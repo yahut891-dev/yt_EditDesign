@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse | リアルタイム風アクセスモニタリングツール</title>
+    <meta name="description" content="サイトのアクセス状況をリアルタイム風に監視できる、ライブモニタリング型のアクセス解析ツール「Pulse」。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0f14'/%3E%3Cpath d='M20 55 L38 55 L46 30 L56 70 L64 45 L72 55 L80 55' stroke='%2335e0a1' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="ps-topbar">
+        <div class="ps-topbar-left">
+            <span class="ps-logo-mark">/\/\</span>
+            <span class="ps-logo-text">Pulse</span>
+            <span class="ps-topbar-divider">|</span>
+            <span class="ps-target-tag">監視中:</span>
+            <span class="ps-target-tag-value" id="targetValue">example.com</span>
+        </div>
+        <div class="ps-topbar-right">
+            <span class="ps-status-dot" id="statusDot"></span>
+            <span id="statusLabel">稼働中</span>
+            <span class="ps-topbar-divider">|</span>
+            <span id="clock">--:--:--</span>
+        </div>
+    </div>
+
+    <main class="ps-main">
+
+        <p class="ps-tagline">リアルタイム風アクセスモニタリングツール — サイトの「今」を見張る。</p>
+
+        <section class="ps-target-form">
+            <form id="targetForm" class="ps-target-inner" autocomplete="off">
+                <label for="targetInput" class="ps-target-form-label">監視対象URL</label>
+                <input type="text" id="targetInput" class="ps-target-input" placeholder="https://example.com" value="https://example.com">
+                <button type="submit" class="ps-target-submit">この URL を監視する</button>
+            </form>
+            <p class="ps-target-error" id="targetError"></p>
+        </section>
+
+        <section class="ps-hero">
+            <div class="ps-active-panel">
+                <p class="ps-panel-label">現在のアクティブユーザー</p>
+                <p class="ps-active-count" id="activeCount">0</p>
+                <p class="ps-active-sub"><span id="activeDelta">±0</span> / 直近1分</p>
+            </div>
+
+            <div class="ps-spark-panel">
+                <p class="ps-panel-label">アクティブユーザー推移</p>
+                <svg class="ps-spark" id="sparkActive" viewBox="0 0 300 80" preserveAspectRatio="none"></svg>
+            </div>
+
+            <div class="ps-spark-panel">
+                <p class="ps-panel-label">リクエスト数（直近60秒）</p>
+                <svg class="ps-spark" id="sparkRequests" viewBox="0 0 300 80" preserveAspectRatio="none"></svg>
+            </div>
+        </section>
+
+        <section class="ps-summary">
+            <div class="ps-stat-card">
+                <p class="ps-stat-label">本日のPV</p>
+                <p class="ps-stat-value" id="statPv">0</p>
+            </div>
+            <div class="ps-stat-card">
+                <p class="ps-stat-label">本日のUU</p>
+                <p class="ps-stat-value" id="statUu">0</p>
+            </div>
+            <div class="ps-stat-card">
+                <p class="ps-stat-label">直帰率</p>
+                <p class="ps-stat-value" id="statBounce">--%</p>
+            </div>
+            <div class="ps-stat-card">
+                <p class="ps-stat-label">平均滞在時間</p>
+                <p class="ps-stat-value" id="statDuration">--:--</p>
+            </div>
+        </section>
+
+        <section class="ps-log-section">
+            <div class="ps-log-header">
+                <p class="ps-panel-label">アクセスログ</p>
+                <div class="ps-log-controls">
+                    <div class="ps-filter-group" id="filterGroup">
+                        <button type="button" class="ps-filter-btn is-active" data-filter="all">すべて</button>
+                        <button type="button" class="ps-filter-btn" data-filter="PC">PC</button>
+                        <button type="button" class="ps-filter-btn" data-filter="モバイル">モバイル</button>
+                        <button type="button" class="ps-filter-btn" data-filter="タブレット">タブレット</button>
+                    </div>
+                    <button type="button" class="ps-pause-btn" id="pauseBtn">一時停止</button>
+                </div>
+            </div>
+            <div class="ps-log-list" id="logList"></div>
+        </section>
+
+        <section class="ps-about">
+            <h2>このツールについて</h2>
+            <p>Pulseは、サーバーとの通信を行わずブラウザ内で完結する擬似リアルタイム型のアクセスモニタリングです。一定間隔で仮想的な訪問イベントを生成し、アクティブユーザー数・ログ・各種指標をJavaScriptでその場で再計算しています。一時停止やデバイス絞り込みも実際に機能します。</p>
+        </section>
+
+    </main>
+
+    <footer class="ps-footer">
+        <p>Pulse — Live Access Monitor (Prototype)</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

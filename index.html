@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Website</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='20' fill='%23333'/%3e%3ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='60' font-family='Montserrat' fill='%23fff'%3eYT%3c/text%3e%3c/svg%3e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="images/logo.png" alt="YT Logo" class="logo-icon">
+                    <span class="logo-text">Edit & Design</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://x.com/yuu1_edit" target="_blank" rel="noopener noreferrer" aria-label="X">
+                        <svg width="20" height="20" viewBox="0 0 1200 1227" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6902H306.615L611.412 515.685L658.88 583.579L1055.08 1150.31H892.476L569.165 687.854V687.828Z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/yuu1_edit/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 16.14C14.2806 16.14 16.14 14.2806 16.14 12C16.14 9.71943 14.2806 7.86 12 7.86C9.71943 7.86 7.86 9.71943 7.86 12C7.86 14.2806 9.71943 16.14 12 16.14Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.8596 7.14001C16.8596 7.50625 16.5658 7.80001 16.2 7.80001C15.8342 7.80001 15.5404 7.50625 15.5404 7.14001C15.5404 6.77377 15.8342 6.48001 16.2 6.48001C16.5658 6.48001 16.8596 6.77377 16.8596 7.14001" fill="#333333"/><path d="M17.25 2H6.75C4.125 2 2 4.125 2 6.75V17.25C2 19.875 4.125 22 6.75 22H17.25C19.875 22 22 19.875 22 17.25V6.75C22 4.125 19.875 2 17.25 2Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#service">Service</a></li>
+                    <li><a href="#works">Works</a></li>
+                    <li><a href="#flow">Flow</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- サイドのドットナビゲーション -->
+    <nav class="side-dot-nav" aria-label="セクションナビゲーション">
+        <a href="#about" data-section="about"><span class="dot-label">About</span></a>
+        <a href="#service" data-section="service"><span class="dot-label">Service</span></a>
+        <a href="#works" data-section="works"><span class="dot-label">Works</span></a>
+        <a href="#flow" data-section="flow"><span class="dot-label">Flow</span></a>
+        <a href="#contact" data-section="contact"><span class="dot-label">Contact</span></a>
+    </nav>
+
+    <main>
+        <!-- 動画背景ヒーローセクション -->
+        <section class="hero">
+            <video class="hero-video" src="videos/hero-scrub.mp4" autoplay muted loop playsinline webkit-playsinline="true" preload="auto"></video>
+            <div class="hero-overlay"></div>
+            <div class="hero-cursor-glow" aria-hidden="true"></div>
+            <div class="hero-content">
+                <h2 class="hero-title">伝わる編集で、<br>動画の価値を最大化する。</h2>
+                <p class="hero-subtitle">動画編集を軸に、Web制作・デザインまでワンストップで対応</p>
+            </div>
+        </section>
+
+        <!-- スキルセクション (About) -->
+        <section id="about" class="skills">
+            <div class="parallax-blob" data-speed="0.12" style="width:360px;height:360px;top:-80px;left:-100px;background-color:#c0e2de;"></div>
+            <div class="parallax-blob" data-speed="0.2" style="width:280px;height:280px;bottom:-60px;right:-80px;background-color:#e1d2c1;"></div>
+            <div class="container">
+                <h2 class="section-title">ABOUT</h2>
+                <div class="about-container">
+                    <div class="about-image">
+                        <img src="images/profile001.png" onerror="this.onerror=null;this.src='https://placehold.co/320x320/e9e9e9/333?text=Profile+Image';" alt="プロフィール画像">
+                    </div>
+                    <div class="about-text">
+                        <p>
+                            Adobe Premiere Proでの動画編集を軸に、構成づくりからカット編集・テロップ・BGM/SE選定・サムネイル制作まで、公開直前まで一貫して対応しています。「最後まで見てもらえる動画」を意識したテンポと構成が強みです。あわせてHTML/CSSによるWebサイト制作、Photoshop・Canvaでのバナー・画像制作にも対応。動画・Web・デザインを横断してワンストップでサポートします。
+                        </p>
+                        <a href="about.html" class="about-more-link">プロフィールを詳しく見る
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 対応できることセクション -->
+        <section id="service" class="service">
+            <div class="parallax-blob" data-speed="0.15" style="width:320px;height:320px;top:20px;right:-100px;background-color:#d8c1e0;"></div>
+            <div class="parallax-blob" data-speed="0.22" style="width:240px;height:240px;bottom:0;left:-70px;background-color:#c1cae1;"></div>
+            <div class="container">
+                <h2 class="section-title">SERVICE</h2>
+                <p class="service-lead">動画編集を中心に、Web制作・デザインまで一気通貫でお任せいただけます。</p>
+                <div class="service-container">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <!-- Video Editing Icon -->
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+                                <path d="M16 10.5l5.5-3.5a1 1 0 0 1 1.5.87v8.26a1 1 0 0 1-1.5.87L16 13.5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">動画編集</h3>
+                        <ul class="service-list">
+                            <li>YouTube・Vlog・商品紹介・採用動画などのカット編集</li>
+                            <li>テロップ・字幕挿入</li>
+                            <li>BGM・効果音の選定と調整</li>
+                            <li>サムネイル制作</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <!-- Web development Icon -->
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Web制作</h3>
+                        <ul class="service-list">
+                            <li>LP（ランディングページ）制作</li>
+                            <li>コーポレートサイト・ポートフォリオサイト制作</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <!-- Design Icon -->
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">デザイン</h3>
+                        <ul class="service-list">
+                            <li>バナー・SNS投稿用画像の制作</li>
+                            <li>Photoshopでの写真加工・レタッチ</li>
+                            <li>統一感のあるブランディング素材の制作</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品一覧セクション -->
+        <section id="works" class="works">
+            <div class="parallax-blob" data-speed="0.1" style="width:300px;height:300px;top:-60px;left:40%;background-color:#f0e0a8;"></div>
+            <div class="container">
+                <h2 class="section-title">WORKS</h2>
+                <div class="works-filter">
+                    <button type="button" class="filter-btn active" data-filter="all">すべて</button>
+                    <button type="button" class="filter-btn" data-filter="video">動画</button>
+                    <button type="button" class="filter-btn" data-filter="thumbnail">サムネイル</button>
+                    <button type="button" class="filter-btn" data-filter="web">LP・WEBサイト</button>
+                    <button type="button" class="filter-btn" data-filter="webapp">Webアプリケーション</button>
+                    <button type="button" class="filter-btn" data-filter="banner">バナー</button>
+                    <button type="button" class="filter-btn" data-filter="flyer">チラシ</button>
+                </div>
+                <p class="works-empty" hidden>準備中です。近日公開予定です。</p>
+                <div class="gallery">
+                    <div class="gallery-item" data-category="web" data-accent="#c0e2de">
+                        <a href="works/mirai-compass/case-study.html">
+                            <div class="thumb thumb-bg-1">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works1-mirai.png" onerror="this.onerror=null;this.src='https://placehold.co/400x300/84fab0/ffffff?text=Work+1:+Mirai+Compass';" alt="作品1: 未来コンパスLP"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works1-mirai-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#WEBサイト</span>
+                            <span class="tag">#LP</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <!-- works2 (stars' sakesalon) はオーナー許可待ちのため一覧から一時的に非表示。ファイル・URLはworks/works2/以下にそのまま残置。 -->
+                    <div class="gallery-item" data-category="web" data-accent="#f0e0a8">
+                        <a href="works/works3/case-study.html">
+                            <div class="thumb thumb-bg-3">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works3-polchan.png" alt="作品3"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works3-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#WEBサイト</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web" data-accent="#c8dfc0">
+                        <a href="works/works4/case-study.html">
+                            <div class="thumb thumb-bg-4">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/MILK Cafe Code_index.html.png" alt="作品4"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works4-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#WEBサイト</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web" data-accent="#d9d2c3">
+                        <a href="works/works5/case-study.html">
+                            <div class="thumb thumb-bg-5">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works5-kizuna.png" alt="作品5: 絆工務店 コーポレートサイト"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works5-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#WEBサイト</span>
+                            <span class="tag">#コーポレートサイト</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web" data-accent="#d8c1e0">
+                        <a href="works/works6/case-study.html">
+                            <div class="thumb thumb-bg-6">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works6.png" alt="作品6"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works6-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#webアプリケーション</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web" data-accent="#e0a0b5">
+                        <a href="works/works7/case-study.html">
+                            <div class="thumb thumb-bg-7">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works7-petitbouquet.png" alt="作品7: Petit Bouquet フラワーショップサイト"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works7-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#WEBサイト</span>
+                            <span class="tag">#EC・購入導線</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="webapp" data-accent="#35e0a1">
+                        <a href="works/works8/case-study.html">
+                            <div class="thumb thumb-bg-8">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works8-pulse.png" alt="作品8: Pulse アクセスモニタリングツール"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works8-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#Webアプリケーション</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="webapp" data-accent="#c96f2e">
+                        <a href="works/works9/case-study.html">
+                            <div class="thumb thumb-bg-9">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works9-sift.png" alt="作品9: Sift リサーチ整理ツール"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works9-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#Webアプリケーション</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="webapp" data-accent="#2f6f9f">
+                        <a href="works/works10/case-study.html">
+                            <div class="thumb thumb-bg-10">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works10-rota.png" alt="作品10: Rota シフト管理ツール"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works10-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#Webアプリケーション</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web" data-accent="#ff4d2e">
+                        <a href="works/works11/case-study.html">
+                            <div class="thumb thumb-bg-11">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works11-ignite.png" alt="作品11: IGNITE PERSONAL GYM LP"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works11-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#LP</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web" data-accent="#6b1f24">
+                        <a href="works/works12/case-study.html">
+                            <div class="thumb thumb-bg-12">
+                                <img class="thumb-mockup" src="images/device-mockup.png" alt="" aria-hidden="true">
+                                <div class="thumb-screen thumb-screen-pc"><img src="images/works12-ilgusto.png" alt="作品12: IL GUSTO イタリアンレストランLP"></div>
+                                <div class="thumb-screen thumb-screen-phone"><img src="images/works12-mobile.png" alt=""></div>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#LP</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="video" data-accent="#2a2622">
+                        <a href="works/intro-video/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/works-intro-video-thumb.png" alt="自己紹介・サービス紹介動画のサムネイル">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#自己紹介動画</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="banner" data-accent="#f0c4b8">
+                        <a href="works/banner-apparel-sale/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/banners/アパレルショップサマーセール.png" alt="バナー: アパレルショップ サマーセール">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#バナー</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="banner" data-accent="#b8c8e8">
+                        <a href="works/banner-career-support/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/banners/バナー-転職サポート.png" alt="バナー: 転職サポート">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#バナー</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="banner" data-accent="#f0e2c8">
+                        <a href="works/banner-breeder/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/banners/ブリーダー.png" alt="バナー: ミヌエット子猫 ブリーダー">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#バナー</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="banner" data-accent="#b0dce8">
+                        <a href="works/banner-hachinohe-travel/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/banners/夏の旅行キャンペーン告知八戸バスツアー.png" alt="バナー: 青森・八戸 夏の旅行キャンペーン">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#バナー</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="flyer" data-accent="#e8d4a0">
+                        <a href="works/flyer-asset-seminar/index.html">
+                            <div class="thumb thumb-banner thumb-banner--contain">
+                                <img src="images/flyers/資産セミナーチラシ.png" alt="チラシ: 資産形成セミナー告知">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#チラシ</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="thumbnail" data-accent="#c9d8ea">
+                        <a href="works/youtube-python-automation/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/youtube-thumbnails/サムネイル-Python自動化.png" alt="YouTubeサムネイル: 未経験からPythonで自動化！">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#YouTubeサムネイル</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="thumbnail" data-accent="#c8e6d8">
+                        <a href="works/youtube-nisa-beginner/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/youtube-thumbnails/サムネイル-新NISA.png" alt="YouTubeサムネイル: 新NISA超入門">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#YouTubeサムネイル</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="thumbnail" data-accent="#c3cfe0">
+                        <a href="works/youtube-ai-strategy/index.html">
+                            <div class="thumb thumb-banner">
+                                <img src="images/youtube-thumbnails/サムネイル－AI新時代.png" alt="YouTubeサムネイル: AI時代の生存戦略 格差を乗り越える">
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <span class="tag">#YouTubeサムネイル</span>
+                            <span class="tag">#自主制作</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ご依頼の流れセクション -->
+        <section id="flow" class="flow">
+            <div class="parallax-blob" data-speed="0.18" style="width:340px;height:340px;top:10%;right:-90px;background-color:#8a795d;opacity:0.25;"></div>
+            <div class="container">
+                <h2 class="section-title">FLOW</h2>
+                <ol class="flow-list">
+                    <li>
+                        <span class="flow-num">01</span>
+                        <div class="flow-text">
+                            <h3>お問い合わせ</h3>
+                            <p>フォームまたはメールにて、ご相談内容やご希望のイメージをお送りください。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="flow-num">02</span>
+                        <div class="flow-text">
+                            <h3>ヒアリング・お見積り</h3>
+                            <p>内容を確認のうえ、制作範囲とお見積りをご提示します。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="flow-num">03</span>
+                        <div class="flow-text">
+                            <h3>制作・編集</h3>
+                            <p>ヒアリング内容をもとに、編集・デザイン・制作を進めます。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="flow-num">04</span>
+                        <div class="flow-text">
+                            <h3>確認・修正</h3>
+                            <p>完成前にご確認いただき、必要に応じて修正対応します。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="flow-num">05</span>
+                        <div class="flow-text">
+                            <h3>納品</h3>
+                            <p>データ形式・納品方法はご希望に合わせて対応します。</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="flow-cta">
+                    <p>まずはお気軽にご相談ください。</p>
+                    <a href="#contact" class="cta-button">お問い合わせはこちら</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- お問い合わせフォーム -->
+        <section id="contact" class="contact-section">
+            <div class="parallax-blob" data-speed="0.14" style="width:300px;height:300px;top:-40px;left:-90px;background-color:#c0e2de;opacity:0.5;"></div>
+            <div class="container contact-inner">
+                <h2 class="section-title">CONTACT</h2>
+                <p class="contact-lead">ご相談・お見積りは、下記フォームまたはSNSのDMからお気軽にどうぞ。</p>
+                <form class="contact-form" id="contactForm">
+                    <label class="contact-field">
+                        <span>お名前<em>必須</em></span>
+                        <input type="text" name="name" required>
+                    </label>
+                    <label class="contact-field">
+                        <span>会社名</span>
+                        <input type="text" name="company" placeholder="例：株式会社サンプル（個人の場合は空欄で構いません）">
+                    </label>
+                    <label class="contact-field">
+                        <span>メールアドレス<em>必須</em></span>
+                        <input type="email" name="email" required>
+                    </label>
+                    <label class="contact-field">
+                        <span>件名</span>
+                        <input type="text" name="subject" placeholder="例：LP制作のご相談">
+                    </label>
+                    <label class="contact-field">
+                        <span>お問い合わせ内容<em>必須</em></span>
+                        <textarea name="message" rows="6" required></textarea>
+                    </label>
+                    <button type="submit" class="cta-button">送信する</button>
+                    <p class="contact-form-note">送信ボタンを押すと、お使いのメールソフトが起動し、入力内容が反映された状態でメールを送信できます。</p>
+                </form>
+                <div class="contact-alt">
+                    <p>SNSのDMでのご相談も受け付けています。</p>
+                    <div class="contact-alt-links">
+                        <a href="https://x.com/yuu1_edit" target="_blank" rel="noopener noreferrer">X（@yuu1_edit）</a>
+                        <a href="https://www.instagram.com/yuu1_edit/" target="_blank" rel="noopener noreferrer">Instagram（@yuu1_edit）</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-main">
+                <div class="footer-title-group">
+                    <h2 class="footer-name">YUICHI TAKAHASHI</h2>
+                    <p class="footer-subtitle">Portfolio site</p>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="#about">
+                            <div class="nav-item-text"><span>About</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                        <li><a href="#service">
+                            <div class="nav-item-text"><span>Service</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                        <li><a href="#works">
+                            <div class="nav-item-text"><span>Works</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                        <li><a href="#flow">
+                            <div class="nav-item-text"><span>Flow</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                        <li><a href="#contact">
+                            <div class="nav-item-text"><span>Contact</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                        <li><a href="https://x.com/yuu1_edit" target="_blank" rel="noopener noreferrer">
+                            <div class="nav-item-text"><span>X DM</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                        <li><a href="https://www.instagram.com/yuu1_edit/" target="_blank" rel="noopener noreferrer">
+                            <div class="nav-item-text"><span>Instagram DM</span></div>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2025 YUICHI TAKAHASHI</p>
+                <div class="footer-social">
+                    <a href="https://x.com/yuu1_edit" target="_blank" rel="noopener noreferrer" aria-label="X">
+                        <svg width="20" height="20" viewBox="0 0 1200 1227" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6902H306.615L611.412 515.685L658.88 583.579L1055.08 1150.31H892.476L569.165 687.854V687.828Z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/yuu1_edit/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 16.14C14.2806 16.14 16.14 14.2806 16.14 12C16.14 9.71943 14.2806 7.86 12 7.86C9.71943 7.86 7.86 9.71943 7.86 12C7.86 14.2806 9.71943 16.14 12 16.14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.25 2H6.75C4.125 2 2 4.125 2 6.75V17.25C2 19.875 4.125 22 6.75 22H17.25C19.875 22 22 19.875 22 17.25V6.75C22 4.125 19.875 2 17.25 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="back-to-top" aria-label="トップに戻る">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <path id="text-path" d="M 50, 50 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none"></path>
+                </defs>
+                <circle class="circle-bg" cx="50" cy="50" r="48"/>
+                <path class="arrow" d="M50 35 V65 M38 47 L50 35 L62 47"/>
+                <text class="circle-text">
+                    <textPath href="#text-path" startOffset="50%" text-anchor="middle">
+                        BACK TO TOP • BACK TO TOP
+                    </textPath>
+                </text>
+            </svg>
+        </a>
+    </footer>
+
+    <script>
+        (function () {
+            var buttons = document.querySelectorAll('.filter-btn');
+            var items = document.querySelectorAll('.gallery-item');
+            var emptyMessage = document.querySelector('.works-empty');
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var filter = btn.dataset.filter;
+
+                    buttons.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+
+                    var visibleCount = 0;
+                    items.forEach(function (item) {
+                        var match = filter === 'all' || item.dataset.category === filter;
+                        item.classList.toggle('is-hidden', !match);
+                        if (match) visibleCount++;
+                    });
+
+                    emptyMessage.hidden = visibleCount > 0;
+                });
+            });
+
+            var worksSection = document.querySelector('.works');
+            var defaultBg = '#ffffff';
+            items.forEach(function (item) {
+                var accent = item.dataset.accent;
+                if (!accent) return;
+                item.addEventListener('mouseenter', function () {
+                    worksSection.style.backgroundColor = accent;
+                });
+                item.addEventListener('mouseleave', function () {
+                    worksSection.style.backgroundColor = defaultBg;
+                });
+            });
+
+            // お問い合わせフォーム: mailtoでメールソフトを起動
+            // 宛先アドレスは文字コード配列から組み立て、ソース上に平文で残さない（ボットのアドレス収集対策）
+            var destEmail = String.fromCharCode(121,97,104,117,116,56,57,49,64,103,109,97,105,108,46,99,111,109);
+            var contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var name = contactForm.elements['name'].value.trim();
+                    var company = contactForm.elements['company'].value.trim();
+                    var email = contactForm.elements['email'].value.trim();
+                    var subject = contactForm.elements['subject'].value.trim() || 'ポートフォリオサイトからのお問い合わせ';
+                    var message = contactForm.elements['message'].value.trim();
+
+                    var body = 'お名前: ' + name + '\n' +
+                        (company ? '会社名: ' + company + '\n' : '') +
+                        'メールアドレス: ' + email + '\n\n' +
+                        message;
+
+                    var mailtoUrl = 'mailto:' + destEmail
+                        + '?subject=' + encodeURIComponent(subject)
+                        + '&body=' + encodeURIComponent(body);
+
+                    window.location.href = mailtoUrl;
+                });
+            }
+
+            // ヒーロー: マウスに追従するグロー
+            var heroSection = document.querySelector('.hero');
+            var heroGlow = document.querySelector('.hero-cursor-glow');
+            if (heroSection && heroGlow) {
+                heroSection.addEventListener('mousemove', function (e) {
+                    var rect = heroSection.getBoundingClientRect();
+                    heroGlow.style.left = (e.clientX - rect.left) + 'px';
+                    heroGlow.style.top = (e.clientY - rect.top) + 'px';
+                });
+            }
+
+            // スクロールで登場するアニメーション
+            var revealSelectors = [
+                '.section-title',
+                '.about-container',
+                '.service-item',
+                '.gallery-item',
+                '.flow-list li',
+                '.works-filter',
+                '.contact-form',
+                '.contact-alt'
+            ];
+            var revealEls = document.querySelectorAll(revealSelectors.join(','));
+            revealEls.forEach(function (el) { el.classList.add('reveal'); });
+
+            if ('IntersectionObserver' in window) {
+                var revealObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                revealEls.forEach(function (el) { revealObserver.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+            }
+
+            // ヘッダー: スクロールで固定表示のまま縮小
+            var header = document.querySelector('.header');
+            var mainEl = document.querySelector('main');
+            if (header && mainEl) {
+                // 初期状態（拡大表示）の高さぶんだけ本文を押し下げ、コンテンツとの重なりを防ぐ
+                mainEl.style.paddingTop = header.offsetHeight + 'px';
+                window.addEventListener('resize', function () {
+                    if (!header.classList.contains('is-scrolled')) {
+                        mainEl.style.paddingTop = header.offsetHeight + 'px';
+                    }
+                });
+
+                window.addEventListener('scroll', function () {
+                    header.classList.toggle('is-scrolled', window.scrollY > 40);
+                });
+            }
+
+            // ナビ: 現在表示中のセクションをハイライト（スクロールスパイ）
+            var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+            var dotLinks = document.querySelectorAll('.side-dot-nav a[href^="#"]');
+            var spySections = Array.prototype.slice.call(
+                document.querySelectorAll('main section[id], footer[id]')
+            );
+
+            if (spySections.length && 'IntersectionObserver' in window) {
+                var setActiveSection = function (id) {
+                    navLinks.forEach(function (link) {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                    });
+                    dotLinks.forEach(function (dot) {
+                        dot.classList.toggle('active', dot.dataset.section === id);
+                    });
+                };
+
+                var spyObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            setActiveSection(entry.target.id);
+                        }
+                    });
+                }, { rootMargin: '-45% 0px -45% 0px' });
+
+                spySections.forEach(function (section) { spyObserver.observe(section); });
+            }
+
+            // 背景装飾のパララックス
+            var parallaxEls = document.querySelectorAll('.parallax-blob');
+            if (parallaxEls.length) {
+                var updateParallax = function () {
+                    parallaxEls.forEach(function (el) {
+                        var speed = parseFloat(el.dataset.speed) || 0.15;
+                        var rect = el.getBoundingClientRect();
+                        var centerOffset = (rect.top + rect.height / 2) - (window.innerHeight / 2);
+                        el.style.transform = 'translateY(' + (centerOffset * speed) + 'px)';
+                    });
+                };
+
+                var parallaxTicking = false;
+                window.addEventListener('scroll', function () {
+                    if (!parallaxTicking) {
+                        window.requestAnimationFrame(function () {
+                            updateParallax();
+                            parallaxTicking = false;
+                        });
+                        parallaxTicking = true;
+                    }
+                });
+                updateParallax();
+            }
+        })();
+    </script>
+</body>
+</html>

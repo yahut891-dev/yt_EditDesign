@@ -1,0 +1,457 @@
+:root {
+    --ink: #1b1b1b;
+    --gray: #595757;
+    --light-gray: #f5f5f5;
+    --border: #e2e2e2;
+    --accent: #8a795d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gray);
+    background-color: #ffffff;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.kz-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== ヘッダー ===== */
+.kz-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+}
+
+.kz-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kz-logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.kz-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.kz-nav a {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.kz-nav a:hover {
+    color: var(--ink);
+}
+
+.kz-nav-cta {
+    padding: 10px 20px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink) !important;
+}
+
+.kz-nav-cta:hover {
+    background-color: var(--ink);
+    color: #fff !important;
+}
+
+/* ===== ヒーロー ===== */
+.kz-hero {
+    position: relative;
+    height: 100vh;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.kz-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.kz-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.5));
+}
+
+.kz-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.kz-hero-en {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    margin-bottom: 24px;
+    opacity: 0.85;
+}
+
+.kz-hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0 0 24px;
+    letter-spacing: 0.05em;
+}
+
+.kz-hero-lead {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.kz-scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: #fff;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    opacity: 0.75;
+}
+
+/* ===== セクション共通 ===== */
+.kz-section {
+    padding: 110px 0;
+}
+
+.kz-section-gray {
+    background-color: var(--light-gray);
+}
+
+.kz-section-dark {
+    background-color: var(--ink);
+    color: #cfcfcf;
+}
+
+.kz-center {
+    text-align: center;
+}
+
+.kz-en-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin: 0 0 16px;
+}
+
+.kz-en-label-light {
+    color: #cfae7a;
+}
+
+.kz-section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 48px;
+    line-height: 1.6;
+}
+
+.kz-title-light {
+    color: #ffffff;
+}
+
+.kz-body {
+    font-size: 0.95rem;
+    line-height: 2;
+    margin: 0 0 20px;
+}
+
+/* ===== CONCEPT ===== */
+.kz-concept {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.kz-concept-image img {
+    border-radius: 2px;
+}
+
+/* ===== STRENGTH ===== */
+.kz-strength-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.kz-strength-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    margin: 0 0 12px;
+}
+
+.kz-strength-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin: 0 0 16px;
+    font-weight: 600;
+}
+
+/* ===== WORKS ===== */
+.kz-works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.kz-works-item {
+    margin: 0;
+}
+
+.kz-works-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.kz-works-item figcaption {
+    margin-top: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--gray);
+}
+
+/* ===== FLOW ===== */
+.kz-flow-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 760px;
+}
+
+.kz-flow-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.kz-flow-list li:first-child {
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.kz-flow-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.6rem;
+    color: #cfae7a;
+    min-width: 48px;
+}
+
+.kz-flow-list h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.1rem;
+    color: #fff;
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+
+.kz-flow-list p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #b8b8b8;
+    line-height: 1.9;
+}
+
+/* ===== COMPANY ===== */
+.kz-company {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.kz-company-image img {
+    border-radius: 2px;
+}
+
+.kz-company-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+.kz-company-table th,
+.kz-company-table td {
+    text-align: left;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.kz-company-table th {
+    width: 30%;
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    letter-spacing: 0.05em;
+}
+
+/* ===== CONTACT ===== */
+.kz-contact .kz-body {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.kz-cta-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 18px 52px;
+    background-color: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.kz-cta-button:hover {
+    background-color: var(--accent);
+}
+
+/* ===== フッター ===== */
+.kz-footer {
+    background-color: var(--ink);
+    color: #999;
+    text-align: center;
+    padding: 48px 24px;
+    font-size: 13px;
+}
+
+.kz-footer-logo {
+    font-family: 'Shippori Mincho', serif;
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    margin: 0 0 12px;
+}
+
+.kz-footer-copy {
+    margin-top: 16px;
+    color: #666;
+    font-size: 11px;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 900px) {
+    .kz-concept,
+    .kz-company {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .kz-concept-image {
+        order: -1;
+    }
+
+    .kz-strength-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .kz-works-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kz-nav {
+        gap: 0;
+    }
+
+    .kz-nav a:not(.kz-nav-cta) {
+        display: none;
+    }
+
+    .kz-nav-cta {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .kz-hero-title {
+        font-size: 1.9rem;
+    }
+
+    .kz-section {
+        padding: 72px 0;
+    }
+
+    .kz-section-title {
+        font-size: 1.6rem;
+        margin-bottom: 32px;
+    }
+
+    .kz-flow-list li {
+        gap: 18px;
+    }
+
+    .kz-flow-num {
+        font-size: 1.2rem;
+        min-width: 34px;
+    }
+}

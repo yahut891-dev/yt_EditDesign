@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ぽるちゃん | 公式サイト - 一緒にいる、という幸せをカタチに</title>
+    <meta name="description" content="Instagramで人気の猫「ぽるちゃん」の公式サイト。LINEスタンプやオリジナルグッズの最新情報、ぽるちゃんの心温まる日常をお届けします。">
+    <!-- ▼▼▼ ここから追加 ▼▼▼ -->
+    <link rel="icon" href="images/favicon.ico" sizes="any">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <!-- ▲▲▲ ここまで追加 ▲▲▲ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700&family=Klee+One&display=swap" rel="stylesheet">
+    <!-- 外部CSSファイルの読み込み -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="brand-logo text-gray-700">POLCHAN</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="flex items-center space-x-2 hover:text-amber-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>ABOUT</span>
+                </a>
+                <a href="#movie" class="flex items-center space-x-2 hover:text-amber-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    <span>MOVIE</span>
+                </a>
+                <a href="#goods" class="flex items-center space-x-2 hover:text-amber-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                    <span>GOODS</span>
+                </a>
+                <a href="https://www.instagram.com/polchan_770/" target="_blank" class="flex items-center space-x-2 hover:text-amber-800 transition-colors">
+                    <svg class="w-5 h-5" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Instagram</title><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.784.297-1.457.718-2.133 1.395C1.333 2.703.91 3.375.61 4.14c-.3.765-.5 1.635-.558 2.913C.015 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.26 2.148.558 2.913.3.765.718 1.457 1.395 2.133.677.678 1.35.99 2.133 1.395.765.3 1.635.5 2.913.558C8.333 23.985 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.26 2.913-.558.784-.297 1.457-.718 2.133-1.395.678-.677.99-1.35 1.395-2.133.3-.765.5-1.635.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.26-2.148-.558-2.913-.3-.765-.718-1.457-1.395-2.133C21.323.91 20.65.61 19.86.333c-.765-.3-1.635-.5-2.913-.558C15.667.015 15.26 0 12 0zm0 2.16c3.203 0 3.585.012 4.85.07 1.17.055 1.805.248 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.06 1.265.07 1.646.07 4.85s-.012 3.585-.07 4.85c-.055 1.17-.248 1.805-.413 2.227-.217.562-.477.96-.896 1.381-.42.419-.819.679-1.381.896-.422.164-1.057.36-2.227.413-1.265.06-1.646.07-4.85.07s-3.585-.012-4.85-.07c-1.17-.055-1.805-.248-2.227-.413-.562-.217-.96-.477-1.381-.896-.42-.42-.679-.819-.896-1.381-.165-.422-.36-1.057-.413-2.227-.06-1.265-.07-1.646-.07-4.85s.012-3.585.07-4.85c.055-1.17.248-1.805.413-2.227.217-.562.477.96.896-1.381.42-.419.82-.679 1.381-.896.422-.165 1.057-.36 2.227-.413C8.415 2.172 8.797 2.16 12 2.16zm0 5.48c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7.16c-1.473 0-2.66-1.187-2.66-2.66s1.187-2.66 2.66-2.66 2.66 1.187 2.66 2.66-1.187 2.66-2.66 2.66zm6.336-7.74c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1z"/></svg>
+                    <span>INSTAGRAM</span>
+                </a>
+                <a href="https://www.youtube.com/@pol-chan-cat-life" target="_blank" class="flex items-center space-x-2 hover:text-amber-800 transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    <span>YOUTUBE</span>
+                </a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="flex items-center space-x-2 py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>ABOUT</span>
+            </a>
+             <a href="#movie" class="flex items-center space-x-2 py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                <span>MOVIE</span>
+            </a>
+            <a href="#goods" class="flex items-center space-x-2 py-2">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                <span>GOODS</span>
+            </a>
+            <a href="https://www.instagram.com/polchan_770/" target="_blank" class="flex items-center space-x-2 py-2">
+                <svg class="w-5 h-5" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Instagram</title><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.784.297-1.457.718-2.133 1.395C1.333 2.703.91 3.375.61 4.14c-.3.765-.5 1.635-.558 2.913C.015 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.26 2.148.558 2.913.3.765.718 1.457 1.395 2.133.677.678 1.35.99 2.133 1.395.765.3 1.635.5 2.913.558C8.333 23.985 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.26 2.913-.558.784-.297 1.457-.718 2.133-1.395.678-.677.99-1.35 1.395-2.133.3-.765.5-1.635.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.26-2.148-.558-2.913-.3-.765-.718-1.457-1.395-2.133C21.323.91 20.65.61 19.86.333c-.765-.3-1.635-.5-2.913-.558C15.667.015 15.26 0 12 0zm0 2.16c3.203 0 3.585.012 4.85.07 1.17.055 1.805.248 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.06 1.265.07 1.646.07 4.85s-.012 3.585-.07 4.85c-.055 1.17-.248 1.805-.413 2.227-.217.562-.477.96-.896 1.381-.42.419-.819.679-1.381.896-.422.164-1.057.36-2.227.413-1.265.06-1.646.07-4.85.07s-3.585-.012-4.85-.07c-1.17-.055-1.805-.248-2.227-.413-.562-.217-.96-.477-1.381-.896-.42-.42-.679-.819-.896-1.381-.165-.422-.36-1.057-.413-2.227-.06-1.265-.07-1.646-.07-4.85s.012-3.585.07-4.85c.055-1.17.248-1.805.413-2.227.217-.562.477.96.896-1.381.42-.419.82-.679 1.381-.896.422-.165 1.057-.36 2.227-.413C8.415 2.172 8.797 2.16 12 2.16zm0 5.48c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7.16c-1.473 0-2.66-1.187-2.66-2.66s1.187-2.66 2.66-2.66 2.66 1.187 2.66 2.66-1.187 2.66-2.66 2.66zm6.336-7.74c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1z"/></svg>
+                <span>INSTAGRAM</span>
+            </a>
+            <a href="https://www.youtube.com/@pol-chan-cat-life" target="_blank" class="flex items-center space-x-2 py-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                <span>YOUTUBE</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- メインビジュアル -->
+    <section class="hero-bg h-screen flex items-center justify-center text-white">
+        <div class="text-center p-8 rounded-lg">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 font-handwritten" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">ただいま、ぽるちゃん。</h1>
+            <p class="text-lg md:text-xl" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">一緒にいる、という幸せをカタチに</p>
+        </div>
+    </section>
+
+    <!-- ABOUTセクション -->
+    <section id="about" class="py-20 md:py-32">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <!-- ぽるちゃんのプロフィール写真 -->
+                    <img src="images/profile.jpg" alt="ぽるちゃんのプロフィール写真" class="rounded-lg shadow-xl mx-auto w-72 h-72 object-cover">
+                </div>
+                <div class="fade-in">
+                    <h2 class="text-3xl font-bold mb-4 text-amber-900">ABOUT ぽるちゃん</h2>
+                    <p class="text-gray-600 mb-4">ミヌエット 2024/06/07 ♂</p>
+                    <p class="mb-6 leading-relaxed">
+                        まんまるな瞳とちょっとおとぼけな表情がチャームポイントの男の子。<br>
+                        実はすこし臆病でさみしがりや。だからこそ、心を許した人に見せる甘えん坊な姿や、安心しきって日向ぼっこする姿は、たまらなく愛おしいのです。<br><br>
+                        そんなぽるちゃんの何気ない日常が、誰かの癒やしや笑顔に繋がったら嬉しいです。
+                    </p>
+                    <div class="flex flex-col items-center sm:flex-row sm:justify-center md:justify-start gap-4">
+                        <a href="https://www.instagram.com/polchan_770/" target="_blank" class="inline-block bg-amber-800 text-white px-8 py-3 rounded-full hover:bg-amber-900 transition-all shadow-lg">
+                            Instagramで日常をのぞく
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOVIEセクション -->
+    <section id="movie" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6 text-center">
+             <h2 class="text-3xl font-bold mb-12 text-center text-amber-900 fade-in">MOVIE</h2>
+            <div class="fade-in">
+                <!-- YouTube動画セクション -->
+                <div class="responsive-iframe-container rounded-lg overflow-hidden shadow-xl mx-auto">
+                    <iframe 
+                        src="https://www.youtube.com/embed/e5otj5STWlQ?autoplay=1&mute=1&loop=1&playlist=e5otj5STWlQ" 
+                        title="YouTube video player" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="mt-8 mb-8 text-lg">ぽるちゃんの可愛い動画を見て癒やされてください。</p>
+                 <a href="https://www.youtube.com/@pol-chan-cat-life" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition-all shadow-lg">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    <span>YouTubeで他の動画も見る</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOODSセクション -->
+    <section id="goods" class="py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-amber-900 fade-in">GOODS</h2>
+            <p class="mb-12 max-w-2xl mx-auto fade-in">ぽるちゃんの日常を切り取った、LINEスタンプやオリジナルグッズ。あなたの毎日にも、そっと寄り添えますように。</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 商品1: LINEスタンプ -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow fade-in flex flex-col h-full">
+                    <a href="https://store.line.me/stickershop/product/31006820/ja" target="_blank" rel="noopener noreferrer" class="block aspect-square w-full overflow-hidden rounded-md mb-4 group">
+                        <img src="images/goods-line.png" alt="LINEスタンプ" class="w-full h-full object-cover group-hover:opacity-80 transition-opacity">
+                    </a>
+                    <div class="flex-grow flex flex-col text-left">
+                        <h3 class="text-xl font-bold mb-2">LINEスタンプ</h3>
+                        <p class="mb-4 text-sm flex-grow">毎日使える、ぽるちゃんの喜怒哀楽たっぷりなスタンプ。トークを楽しく彩ります。</p>
+                        <a href="https://store.line.me/stickershop/product/31006820/ja" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-all text-center">LINE STORE で見る</a>
+                    </div>
+                </div>
+                <!-- 商品2: Tシャツ -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow fade-in flex flex-col h-full">
+                    <a href="https://suzuri.jp/polpol3/18425623/one-point-t-shirt/l/white" target="_blank" rel="noopener noreferrer" class="block aspect-square w-full overflow-hidden rounded-md mb-4 group">
+                        <img src="images/goods-tshirt.jpg" alt="Tシャツ" class="w-full h-full object-cover group-hover:opacity-80 transition-opacity">
+                    </a>
+                    <div class="flex-grow flex flex-col text-left">
+                        <h3 class="text-xl font-bold mb-2">T-SHIRTS</h3>
+                        <p class="mb-4 text-sm flex-grow">さりげないワンポイントデザインがおしゃれなTシャツ。着心地の良い素材にもこだわりました。</p>
+                        <a href="https://suzuri.jp/polpol3/18425623/one-point-t-shirt/l/white" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-900 transition-all text-center">SUZURI で見る</a>
+                    </div>
+                </div>
+                <!-- 商品3: その他のグッズ -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow fade-in flex flex-col h-full">
+                     <a href="https://suzuri.jp/polpol3" target="_blank" rel="noopener noreferrer" class="block aspect-square w-full overflow-hidden rounded-md mb-4 group">
+                        <img src="images/goods-other.png" alt="その他のグッズ" class="w-full h-full object-cover group-hover:opacity-80 transition-opacity">
+                    </a>
+                    <div class="flex-grow flex flex-col text-left">
+                        <h3 class="text-xl font-bold mb-2">MORE GOODS</h3>
+                        <p class="mb-4 text-sm flex-grow">マグカップ、スマホストラップ、トートバッグなど。日常にぽるちゃんをプラスしませんか？</p>
+                        <a href="https://suzuri.jp/polpol3" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-900 transition-all text-center">SUZURI で探す</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- フッター -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="brand-logo text-white mb-4">POLCHAN</p>
+            <div class="flex justify-center space-x-8 mb-6">
+                <a href="#about" class="hover:text-amber-300 transition-colors" aria-label="About">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </a>
+                <a href="#movie" class="hover:text-amber-300 transition-colors" aria-label="Movie">
+                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                </a>
+                <a href="#goods" class="hover:text-amber-300 transition-colors" aria-label="Goods">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/polchan_770/" target="_blank" class="hover:text-amber-300 transition-colors" aria-label="Instagram">
+                    <svg class="w-6 h-6" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Instagram</title><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.784.297-1.457.718-2.133 1.395C1.333 2.703.91 3.375.61 4.14c-.3.765-.5 1.635-.558 2.913C.015 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.26 2.148.558 2.913.3.765.718 1.457 1.395 2.133.677.678 1.35.99 2.133 1.395.765.3 1.635.5 2.913.558C8.333 23.985 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.26 2.913-.558.784-.297 1.457-.718 2.133-1.395.678-.677.99-1.35 1.395-2.133.3-.765.5-1.635.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.26-2.148-.558-2.913-.3-.765-.718-1.457-1.395-2.133C21.323.91 20.65.61 19.86.333c-.765-.3-1.635-.5-2.913-.558C15.667.015 15.26 0 12 0zm0 2.16c3.203 0 3.585.012 4.85.07 1.17.055 1.805.248 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.06 1.265.07 1.646.07 4.85s-.012 3.585-.07 4.85c-.055 1.17-.248 1.805-.413 2.227-.217.562-.477.96-.896 1.381-.42.419-.819.679-1.381.896-.422.164-1.057.36-2.227.413-1.265.06-1.646.07-4.85.07s-3.585-.012-4.85-.07c-1.17-.055-1.805-.248-2.227-.413-.562-.217-.96-.477-1.381-.896-.42-.42-.679-.819-.896-1.381-.165-.422-.36-1.057-.413-2.227-.06-1.265-.07-1.646-.07-4.85s.012-3.585.07-4.85c.055-1.17.248-1.805.413-2.227.217-.562.477.96.896-1.381.42-.419.82-.679 1.381-.896.422-.165 1.057-.36 2.227-.413C8.415 2.172 8.797 2.16 12 2.16zm0 5.48c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7.16c-1.473 0-2.66-1.187-2.66-2.66s1.187-2.66 2.66-2.66 2.66 1.187 2.66 2.66-1.187 2.66-2.66 2.66zm6.336-7.74c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@pol-chan-cat-life" target="_blank" class="hover:text-amber-300 transition-colors" aria-label="YouTube">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                </a>
+            </div>
+            <p class="text-sm">&copy; 2025 POLCHAN. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの開閉
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // スクロールに応じたフェードインアニメーション
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.2, // 20%表示されたら
+            rootMargin: "0px 0px -50px 0px" // 少し早めに発火させる
+        };
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // ヒーローセクションの背景画像切り替え
+        const heroSection = document.querySelector('.hero-bg');
+        const heroImages = [
+            'images/hero-1.jpg',
+            'images/hero-2.jpg',
+            'images/hero-3.jpg'
+        ];
+        let currentImageIndex = 0;
+
+        // 初期画像をセット
+        heroSection.style.backgroundImage = `url('${heroImages[0]}')`;
+
+        setInterval(() => {
+            currentImageIndex = (currentImageIndex + 1) % heroImages.length;
+            
+            // フェードアウト
+            heroSection.style.opacity = '0';
+
+            // フェードアウト後に画像を切り替えてフェードイン
+            setTimeout(() => {
+                heroSection.style.backgroundImage = `url('${heroImages[currentImageIndex]}')`;
+                heroSection.style.opacity = '1';
+            }, 500); // CSSのtransition時間と合わせる
+
+        }, 10000); // 10秒ごとに切り替え
+    </script>
+
+</body>
+</html>

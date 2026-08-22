@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota | 小さなチームのための週間シフト管理ツール</title>
+    <meta name="description" content="クリックだけでシフトを組める、小規模店舗・チーム向けの週間シフト管理ツール「Rota」。CSV・Excel出力にも対応。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f6f9f'/%3E%3Crect x='24' y='26' width='14' height='48' rx='2' fill='%23ffffff'/%3E%3Crect x='43' y='38' width='14' height='36' rx='2' fill='%23bfe3f5'/%3E%3Crect x='62' y='30' width='14' height='44' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="rt-header">
+        <div class="rt-header-inner">
+            <div class="rt-logo">
+                <span class="rt-logo-icon" aria-hidden="true">🗓️</span>
+                <span class="rt-logo-text">Rota</span>
+            </div>
+            <p class="rt-tagline">クリックだけでシフトを組める、週間シフト管理ツール</p>
+        </div>
+    </header>
+
+    <div class="rt-toolbar">
+        <div class="rt-nav-group">
+            <div class="rt-view-toggle" id="viewToggle">
+                <button type="button" class="rt-view-btn is-active" data-view="month">月</button>
+                <button type="button" class="rt-view-btn" data-view="week">週</button>
+                <button type="button" class="rt-view-btn" data-view="day">日</button>
+            </div>
+            <div class="rt-week-nav">
+                <button type="button" class="rt-week-btn" id="prevBtn" aria-label="前へ">＜</button>
+                <span class="rt-week-label" id="periodLabel">----/--/-- 〜 ----/--/--</span>
+                <button type="button" class="rt-week-btn" id="nextBtn" aria-label="次へ">＞</button>
+            </div>
+        </div>
+        <div class="rt-toolbar-actions">
+            <button type="button" class="rt-btn" id="settingsBtn">⚙ 設定</button>
+            <button type="button" class="rt-btn rt-btn-primary" id="addStaffBtn">＋ スタッフを追加</button>
+            <button type="button" class="rt-btn rt-btn-accent" id="addRequestBtn">＋ 希望シフトを登録</button>
+            <button type="button" class="rt-btn" id="exportCsvBtn">CSVで出力</button>
+            <button type="button" class="rt-btn" id="exportExcelBtn">Excelで出力</button>
+        </div>
+    </div>
+
+    <div class="rt-toolbar-secondary">
+        <span class="rt-backup-label">バックアップ：</span>
+        <button type="button" class="rt-btn" id="backupExportCsvBtn">CSVで出力</button>
+        <button type="button" class="rt-btn" id="backupExportExcelBtn">Excelで出力</button>
+        <button type="button" class="rt-btn" id="backupImportBtn">読み込む</button>
+        <input type="file" id="backupFileInput" accept=".csv,.xlsx,.xls" hidden>
+        <span class="rt-backup-hint">全スタッフ・全期間のシフト／希望／備考をまとめて保存・復元します</span>
+    </div>
+
+    <main class="rt-main">
+
+        <!-- 月表示 -->
+        <div class="rt-view-panel" id="viewMonth">
+            <div class="rt-month-grid" id="monthGrid"></div>
+            <div class="rt-note-block">
+                <label for="monthNote">この月の備考・コメント</label>
+                <textarea id="monthNote" class="rt-note" rows="2" placeholder="例：夏季休暇の希望を優先的に調整"></textarea>
+            </div>
+        </div>
+
+        <!-- 週表示（既存のシフト編集グリッド） -->
+        <div class="rt-view-panel" id="viewWeek" hidden>
+            <div class="rt-table-wrap">
+                <table class="rt-table" id="rotaTable">
+                    <thead>
+                        <tr id="headRow"></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                    <tfoot>
+                        <tr id="footRow"></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="rt-legend">
+                <span class="rt-legend-item"><span class="rt-chip rt-shift-off">休</span> 休み</span>
+                <span class="rt-legend-item"><span class="rt-chip rt-shift-early">早</span> 早番 <span id="legendEarly">9:00-13:00</span></span>
+                <span class="rt-legend-item"><span class="rt-chip rt-shift-late">遅</span> 遅番 <span id="legendLate">13:00-18:00</span></span>
+                <span class="rt-legend-item"><span class="rt-chip rt-shift-full">通</span> 通し <span id="legendFull">9:00-18:00</span></span>
+                <span class="rt-legend-hint">セルをクリックすると順番に切り替わります</span>
+            </div>
+            <div class="rt-note-block">
+                <label for="weekNote">この週の備考・コメント</label>
+                <textarea id="weekNote" class="rt-note" rows="2" placeholder="例：土曜は棚卸しのため通常より1名多く配置"></textarea>
+            </div>
+        </div>
+
+        <!-- 日表示（時間帯別の内訳） -->
+        <div class="rt-view-panel" id="viewDay" hidden>
+            <div class="rt-table-wrap">
+                <table class="rt-table rt-day-table" id="dayTable">
+                    <thead>
+                        <tr id="dayHeadRow"></tr>
+                    </thead>
+                    <tbody id="dayTableBody"></tbody>
+                    <tfoot>
+                        <tr id="dayFootRow"></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="rt-note-block">
+                <label for="dayNote">この日の備考・コメント</label>
+                <textarea id="dayNote" class="rt-note" rows="2" placeholder="例：夕方に配送業者の来店予定あり"></textarea>
+            </div>
+        </div>
+
+        <!-- 希望シフト一覧 -->
+        <section class="rt-requests">
+            <h2>希望シフト一覧</h2>
+            <p class="rt-requests-hint">スタッフから届いた希望シフトです。月単位で登録され、内容を確認して「反映」を押すと該当週のシフト表に反映されます。</p>
+            <div class="rt-requests-list" id="requestsList"></div>
+        </section>
+
+        <section class="rt-about">
+            <h2>このツールについて</h2>
+            <p>Rotaは、店舗やチームのシフトをブラウザ内だけで組める軽量ツールです。月・週・日（時間帯）を切り替えて確認でき、必要人数を下回る日／時間帯は自動で警告表示されます。スタッフからの希望シフトはフォームで受け付け、内容を確認のうえシフト表へ反映できます。組んだシフトはCSV・Excel（.xlsx）形式でそのまま出力でき、印刷や共有にも利用できます。</p>
+        </section>
+    </main>
+
+    <!-- スタッフ追加モーダル -->
+    <div class="rt-modal-overlay" id="modalOverlay">
+        <div class="rt-modal">
+            <h2>スタッフを追加</h2>
+            <form id="staffForm">
+                <label class="rt-field">
+                    <span>名前</span>
+                    <input type="text" id="staffNameInput" required maxlength="20" placeholder="例：山田">
+                </label>
+                <label class="rt-field">
+                    <span>基本の休み希望曜日</span>
+                    <select id="staffPreferredOffInput">
+                        <option value="">なし</option>
+                        <option value="0">月</option>
+                        <option value="1">火</option>
+                        <option value="2">水</option>
+                        <option value="3">木</option>
+                        <option value="4">金</option>
+                        <option value="5">土</option>
+                        <option value="6">日</option>
+                    </select>
+                </label>
+                <div class="rt-modal-actions">
+                    <button type="button" class="rt-btn" id="cancelStaffBtn">キャンセル</button>
+                    <button type="submit" class="rt-btn rt-btn-primary">追加する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 希望シフト登録モーダル -->
+    <div class="rt-modal-overlay" id="requestModalOverlay">
+        <div class="rt-modal rt-modal-wide">
+            <h2>希望シフトを登録</h2>
+            <p class="rt-modal-desc">対象月：<span id="requestTargetMonth">----年--月</span></p>
+            <form id="requestForm">
+                <label class="rt-field">
+                    <span>名前</span>
+                    <input type="text" id="requestNameInput" required maxlength="20" placeholder="例：山田">
+                </label>
+                <p class="rt-field-hint">日付をクリックすると希望（休み希望→早番希望→遅番希望→通し希望→希望なし）が順番に切り替わります。</p>
+                <div class="rt-request-month-grid" id="requestMonthGrid"></div>
+                <div class="rt-modal-actions">
+                    <button type="button" class="rt-btn" id="cancelRequestBtn">キャンセル</button>
+                    <button type="submit" class="rt-btn rt-btn-primary">登録する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 設定モーダル -->
+    <div class="rt-modal-overlay" id="settingsModalOverlay">
+        <div class="rt-modal">
+            <h2>設定</h2>
+            <form id="settingsForm">
+                <label class="rt-field">
+                    <span>最低必要人数（名/日）</span>
+                    <input type="number" id="settingMinStaff" min="0" max="20">
+                </label>
+                <div class="rt-field">
+                    <span>早番の時間</span>
+                    <div class="rt-time-range">
+                        <input type="time" id="settingEarlyStart">
+                        <span>〜</span>
+                        <input type="time" id="settingEarlyEnd">
+                    </div>
+                </div>
+                <div class="rt-field">
+                    <span>遅番の時間</span>
+                    <div class="rt-time-range">
+                        <input type="time" id="settingLateStart">
+                        <span>〜</span>
+                        <input type="time" id="settingLateEnd">
+                    </div>
+                </div>
+                <p class="rt-field-hint">通し勤務は「早番開始 〜 遅番終了」として自動計算されます。現在のスタッフ数：<span id="settingStaffCount">0</span>名</p>
+
+                <div class="rt-field">
+                    <span>スタッフ別の基本休み希望曜日</span>
+                    <div class="rt-staff-pref-list" id="staffPrefList"></div>
+                </div>
+
+                <div class="rt-modal-actions">
+                    <button type="button" class="rt-btn" id="cancelSettingsBtn">キャンセル</button>
+                    <button type="submit" class="rt-btn rt-btn-primary">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="rt-footer">
+        <p>Rota — Weekly Shift Manager (Prototype) ／ データはブラウザ内（localStorage）にのみ保存されます</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

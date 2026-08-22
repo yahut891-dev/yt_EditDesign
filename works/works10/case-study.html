@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota 制作事例 | Edit & Design Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='20' fill='%23333'/%3e%3ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='60' font-family='Montserrat' fill='%23fff'%3eYT%3c/text%3e%3c/svg%3e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="banner-detail-page">
+
+    <header class="banner-detail-header">
+        <div class="container">
+            <a href="../../index.html#works" class="banner-detail-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Worksに戻る
+            </a>
+        </div>
+    </header>
+
+    <main class="case-study-main">
+        <div class="container case-study-inner">
+            <p class="case-study-category">自主制作 / Webアプリケーション</p>
+            <h1 class="case-study-title">Rota</h1>
+            <p class="case-study-role">企画 / Design / Coding / Direction</p>
+
+            <div class="case-study-eyecatch">
+                <img src="../../images/works10-rota.png" alt="Rota シフト管理ツールのキャプチャ">
+            </div>
+
+            <div class="case-study-details">
+                <div class="case-study-block">
+                    <h2>概要</h2>
+                    <p>小規模店舗やチーム向けのシフト管理ツール。月／週／日（時間帯）の3つの粒度で切り替えて確認でき、スタッフ×曜日のマス目をクリックするだけでシフトを組めます。必要人数を下回る日・時間帯は自動で警告表示され、スタッフからの希望シフトはフォームで受け付けてシフト表に反映できます。早番・遅番の時間や最低必要人数は設定画面から自由に変更でき、月・週・日ごとに備考欄を残せます。組んだシフトはCSV・Excelでそのまま出力できるほか、全データをバックアップとして書き出し・読み込みすることも可能です。</p>
+                </div>
+                <div class="case-study-block">
+                    <h2>使用ツール</h2>
+                    <p>HTML / CSS
+JavaScript（SheetJS）</p>
+                </div>
+                <div class="case-study-block">
+                    <h2>制作期間</h2>
+                    <p>約2週間</p>
+                </div>
+                <div class="case-study-block">
+                    <h2>対応範囲</h2>
+                    <p>企画 / デザイン制作 / コーディング / ディレクション</p>
+                </div>
+                <div class="case-study-block">
+                    <h2>現状</h2>
+                    <p>他の2作品（ライブ監視型／リサーチボード型）と発想・技術が重ならないよう、今回は「表計算に近い、業務ツールらしい」見た目と操作感を意識しました。企画の時点でCSV・Excel出力を前提に設計し、月表示にはその日働くスタッフ名を表示、スタッフごとの基本の休み希望曜日も設定できるようにするなど、実運用を意識した細部を積み重ねています。</p>
+                </div>
+                <div class="case-study-block">
+                    <h2>課題</h2>
+                    <p>セルクリックでのシフト状態循環、週単位でのデータ切り替え（週を移動しても各週のシフトが独立して保持される）、必要人数を下回る曜日・時間帯のリアルタイム警告表示、SheetJSによるCSV／Excel（.xlsx）出力の実装が技術的な要点でした。月表示はカレンダー形式で稼働人数と実際に働くスタッフ名を俯瞰でき、日表示では早番・遅番・通しのシフトを時間帯単位に分解して重なりを確認できます。</p>
+                    <p>希望シフトは週ではなく月単位で管理する形に変更し、登録モーダルの中に小さな月カレンダーを表示、日付をクリックするたびに希望（休み／早番／遅番／通し／希望なし）が循環する操作にしました。登録された希望は日付ごとにまとめて一覧表示され、「反映」を押すと月をまたぐ複数の週にまたがっていても、それぞれ正しい週のシフト表へ自動的に振り分けて反映されます（未登録のスタッフは自動で追加）。加えて、スタッフごとに「基本の休み希望曜日」を設定できるようにし、週表示のシフト表では該当する曜日のセルに★マークを表示、実際に休みでない場合は警告色に変わることで、希望と実際のシフトのズレに気づけるようにしました。設定画面では早番・遅番の時間を自由に変更でき、変更内容は凡例・日表示のグリッドにもリアルタイムに反映されます。バックアップ機能では、スタッフ（休み希望曜日を含む）・全週のシフト・月単位の希望シフト・月/週/日ごとの備考をまとめてCSV（独自のセクション形式）またはExcel（複数シート）として書き出し、同じ形式のファイルから完全に復元できるようにしています。</p>
+                </div>
+                <div class="case-study-block">
+                    <h2>感想</h2>
+                    <p>派手な演出のある他2作品に対して、Rotaは「業務で実際に使われそうか」を基準に、地味だが実用的な機能（人数不足の警告、週送り、出力）を丁寧に積み上げることを意識しました。3作品を並べることで、同じ「Webアプリケーション」という括りでも切り口次第で全く違うものが作れることを示せたと思います。</p>
+                </div>
+            </div>
+
+            <div class="case-study-cta">
+                <a href="index.html" class="cta-button" target="_blank" rel="noopener">実際のサイトを見る</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

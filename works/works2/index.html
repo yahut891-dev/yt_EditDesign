@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stars' sakesalon - 京都烏丸御池の日本酒バー</title>
+    <meta name="description" content="京都烏丸御池の隠れ家で愉しむ、厳選日本酒と季節の酒肴。落ち着いた空間で、自分だけの特別な時間をお過ごしください。">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 星空をイメージした装飾（スクロールで視差移動） -->
+    <div class="star-field" aria-hidden="true"></div>
+
+    <!-- ヘッダー -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-90 backdrop-blur-sm transition-all duration-300 border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold tracking-wider logo-shine">stars' sakesalon</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#concept" class="nav-link text-gray-700 hover:gold-text transition-colors">Concept</a>
+                <a href="#menu" class="nav-link text-gray-700 hover:gold-text transition-colors">Menu</a>
+                <a href="#news" class="nav-link text-gray-700 hover:gold-text transition-colors">News</a>
+                <a href="#access" class="nav-link text-gray-700 hover:gold-text transition-colors">Access</a>
+                <a href="#contact" class="gold-bg text-white font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transition-all">ご予約</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="#concept" class="nav-link block text-center py-3 px-6 text-gray-700 hover:gold-text transition-colors">Concept</a>
+            <a href="#menu" class="nav-link block text-center py-3 px-6 text-gray-700 hover:gold-text transition-colors">Menu</a>
+            <a href="#news" class="nav-link block text-center py-3 px-6 text-gray-700 hover:gold-text transition-colors">News</a>
+            <a href="#access" class="nav-link block text-center py-3 px-6 text-gray-700 hover:gold-text transition-colors">Access</a>
+            <a href="#contact" class="block text-center py-4 px-6 gold-bg text-white font-bold w-full">ご予約</a>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main>
+
+        <!-- Home (ヒーローセクション) -->
+        <section id="home" class="h-screen relative overflow-hidden">
+            <!-- スライドショーの背景 -->
+            <div class="absolute top-0 left-0 w-full h-full">
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+            </div>
+            <!-- 背景オーバーレイ -->
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/60 via-black/20 to-black/10"></div>
+            <!-- ヒーローセクションのコンテンツ -->
+            <div class="relative z-10 h-full w-full flex items-end justify-between p-8 md:p-16 lg:p-24">
+                <!-- Left side: Sub copy -->
+                <div class="text-white" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.9);">
+                    <p class="text-lg md:text-xl text-left" style="letter-spacing: 0.1em;">京都烏丸御池の隠れ家で愉しむ、<br>厳選日本酒と季節の酒肴</p>
+                </div>
+                <!-- Right side: Main copy -->
+                <div class="text-white" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.9);">
+                    <h1 class="text-3xl md:text-4xl font-bold" style="writing-mode: vertical-rl; white-space: nowrap; letter-spacing: 0.2em;">今宵、自分だけの時間を…</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept -->
+        <section id="concept" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 relative z-10">
+                <h2 class="section-title">CONCEPT</h2>
+                <p class="section-subtitle">私たちのこだわり</p>
+
+                <div class="max-w-3xl mx-auto text-center mb-20 p-8 md:p-12 bg-white rounded-lg border border-gray-100">
+                    <h3 class="text-3xl font-semibold mb-6 gold-text tracking-wider">自分だけの時間を愉しむ、大人の隠れ家</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        落ち着いた空間で、日常から少し離れた特別な時間を提供します。<br>
+                        シンプルで洗練された、居心地の良い空間で京都らしい上品さと気軽さのバランスを大切にしています。
+                    </p>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- Item 1: Text Left, Image Right -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left md:pr-8">
+                             <h3 class="text-3xl font-bold mb-4 gold-text">厳選された日本酒</h3>
+                             <p class="text-gray-600 leading-relaxed">全国各地から取り寄せた希少な銘柄や、季節限定の日本酒を常時ご用意しております。一杯一杯に込められた蔵元の想いと共に、奥深い日本酒の世界をお愉しみください。</p>
+                        </div>
+                        <div class="max-w-md mx-auto">
+                            <img src="images/concept-sake.jpg" alt="厳選された日本酒" class="rounded-lg shadow-lg w-full aspect-[3/2] object-cover object-bottom">
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Image Left, Text Right -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="md:order-2 text-left md:pl-8">
+                             <h3 class="text-3xl font-bold mb-4 gold-text">季節感のある酒肴</h3>
+                             <p class="text-gray-600 leading-relaxed">旬の食材を活かし、日本酒の味わいを引き立てる繊細な酒肴を、心を込めてお作りします。伝統的な京料理をベースに、新しい感性を取り入れた逸品をご堪能いただけます。</p>
+                        </div>
+                        <div class="md:order-1 max-w-md mx-auto">
+                            <img src="images/concept-shuko.jpg" alt="季節感のある酒肴" class="rounded-lg shadow-lg w-full aspect-[3/2] object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Text Left, Image Right -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left md:pr-8">
+                             <h3 class="text-3xl font-bold mb-4 gold-text">落ち着いた大人の空間</h3>
+                             <p class="text-gray-600 leading-relaxed">温かみのある照明と木目調のインテリア。お一人様でも、大切な方とでも、心安らぐ時間をお約束します。カウンター席で店主との会話を愉しむもよし、テーブル席でゆっくりと語らうもよし。思い思いのひとときをお過ごしください。</p>
+                        </div>
+                        <div class="max-w-md mx-auto">
+                            <img src="images/concept-space.jpg" alt="落ち着いた大人の空間" class="rounded-lg shadow-lg w-full aspect-[3/2] object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu -->
+        <section id="menu" class="py-20 md:py-32 bg-[#f7f5f1]">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">RECOMMEND MENU</h2>
+                <p class="section-subtitle">おすすめの逸品</p>
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-8 text-center gold-text">今月のおすすめ日本酒</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <img src="images/menu-sake01.jpg" alt="おすすめの日本酒1" class="w-24 h-24 object-cover rounded-lg mr-6">
+                                <div>
+                                    <h4 class="text-xl font-bold">銘柄A 純米大吟醸</h4>
+                                    <p class="text-gray-600 mt-1">華やかな香りと、米の旨味が凝縮された一杯。食前酒にもおすすめです。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <img src="images/menu-sake02.jpg" alt="おすすめの日本酒2" class="w-24 h-24 object-cover rounded-lg mr-6">
+                                <div>
+                                    <h4 class="text-xl font-bold">銘柄B 特別純米</h4>
+                                    <p class="text-gray-600 mt-1">キレのある辛口で、どんな料理とも相性抜群。燗にしても美味しいです。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <img src="images/menu-sake03.jpg" alt="おすすめの日本酒3" class="w-24 h-24 object-cover rounded-lg mr-6">
+                                <div>
+                                    <h4 class="text-xl font-bold">銘柄C 季節のひやおろし</h4>
+                                    <p class="text-gray-600 mt-1">秋の訪れを感じさせる、まろやかで落ち着いた味わいをお愉しみください。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-8 text-center gold-text">人気の酒肴</h3>
+                        <div class="space-y-6">
+                             <div class="flex items-start">
+                                <img src="images/menu-shuko01.jpg" alt="人気の酒肴1" class="w-24 h-24 object-cover rounded-lg mr-6">
+                                <div>
+                                    <h4 class="text-xl font-bold">旬魚のお造り三種盛り</h4>
+                                    <p class="text-gray-600 mt-1">その日仕入れた新鮮な魚介を、最高の状態でお届けします。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <img src="images/menu-shuko02.jpg" alt="人気の酒肴2" class="w-24 h-24 object-cover rounded-lg mr-6">
+                                <div>
+                                    <h4 class="text-xl font-bold">京鴨のロースト</h4>
+                                    <p class="text-gray-600 mt-1">低温でじっくり火を通し、旨味を閉じ込めました。山椒の香りがアクセント。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <img src="images/menu-shuko03.jpg" alt="人気の酒肴3" class="w-24 h-24 object-cover rounded-lg mr-6">
+                                <div>
+                                    <h4 class="text-xl font-bold">クリームチーズの味噌漬け</h4>
+                                    <p class="text-gray-600 mt-1">濃厚なクリームチーズと西京味噌の風味が絶妙にマッチ。日本酒が進む一品です。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News -->
+        <section id="news" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">NEWS</h2>
+                <p class="section-subtitle">お知らせ</p>
+                <div class="max-w-3xl mx-auto">
+                    <div class="border-b border-gray-200 py-6">
+                        <p class="text-sm gold-text mb-2">2025.07.24</p>
+                        <h3 class="text-xl text-gray-800 hover:gold-text transition-colors cursor-pointer">新しい日本酒を入荷しました：「銘柄D」</h3>
+                    </div>
+                    <div class="border-b border-gray-200 py-6">
+                        <p class="text-sm gold-text mb-2">2025.07.10</p>
+                        <h3 class="text-xl text-gray-800 hover:gold-text transition-colors cursor-pointer">夏季限定メニュー「夏野菜と鱧のジュレ」始めました。</h3>
+                    </div>
+                    <div class="border-b border-gray-200 py-6">
+                        <p class="text-sm gold-text mb-2">2025.06.28</p>
+                        <h3 class="text-xl text-gray-800 hover:gold-text transition-colors cursor-pointer">ウェブサイトを公開いたしました。</h3>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                     <a href="#" class="border gold-border gold-text font-bold py-3 px-8 rounded-full hover:gold-bg hover:text-white transition-all">もっと見る</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Access -->
+        <section id="access" class="py-20 md:py-32 bg-[#f7f5f1]">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">ACCESS</h2>
+                <p class="section-subtitle">店舗情報</p>
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="w-full h-80 rounded-lg overflow-hidden grayscale-[15%]">
+                           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3267.765893325018!2d135.7608239763268!3d35.01292897281989!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001089539f92067%3A0x8e1ae78b85a36b8!2z44CSNjA0LTA5NjIg5Lqs6YO95bqc5Lqs6YO95biC5Lit5aSa5Yy65p2-5bGL55S677yV77yV4oiS77yR!5e0!3m2!1sja!2sjp!4v1721896001258!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <div class="text-lg text-gray-700">
+                        <p class="mb-4"><strong class="gold-text">店名:</strong> stars' sakesalon</p>
+                        <p class="mb-4"><strong class="gold-text">住所:</strong> 京都府京都市中京区二条通高倉西入ル松屋町55-1</p>
+                        <p class="mb-4"><strong class="gold-text">アクセス:</strong> 京都市営地下鉄烏丸線・東西線「烏丸御池」駅 2番出口より徒歩1分</p>
+                        <div class="mb-4">
+                            <p><strong class="gold-text">営業時間:</strong></p>
+                            <p class="ml-4">月・火・水・金・土・日: 15:00 - 21:00</p>
+                        </div>
+                        <div class="mb-4">
+                            <p><strong class="gold-text">定休日:</strong></p>
+                            <p class="ml-4">木曜日</p>
+                        </div>
+                        <p class="mb-4"><strong class="gold-text">電話番号:</strong> 075-746-2422 (ご予約・お問い合わせ)</p>
+                        <p class="text-sm text-gray-500 mt-6">※営業時間・定休日は変更となる場合がございますので、ご来店前に店舗にご確認ください。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact/Reservation -->
+        <section id="contact" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="section-title">RESERVATION</h2>
+                <p class="section-subtitle">ご予約</p>
+                <div class="grid lg:grid-cols-2 gap-12 items-start p-8 bg-white rounded-lg border border-gray-200 shadow-sm">
+                    <!-- Calendar -->
+                    <div id="calendar-container" class="w-full">
+                        <div class="flex items-center justify-between mb-6">
+                            <button id="prev-month" class="text-2xl text-gray-500 hover:gold-text">&lt;</button>
+                            <h3 id="month-year" class="text-3xl font-bold text-gray-800"></h3>
+                            <button id="next-month" class="text-2xl text-gray-500 hover:gold-text">&gt;</button>
+                        </div>
+                        <div id="calendar-grid" class="grid grid-cols-7 gap-2 text-center text-gray-700">
+                            <!-- Calendar days will be generated here -->
+                        </div>
+                    </div>
+                    <!-- Reservation Details -->
+                    <div class="w-full">
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold mb-4 gold-text border-b border-gray-200 pb-2">ご予約日時</h3>
+                            <p id="selected-date" class="text-3xl tracking-wider text-gray-800">-- / -- / --</p>
+                        </div>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold mb-4 gold-text border-b border-gray-200 pb-2">人数</h3>
+                            <div class="flex items-center justify-between py-4">
+                                <span class="text-xl text-gray-700">大人</span>
+                                <div class="flex items-center space-x-4">
+                                    <button class="guest-btn minus text-2xl w-8 h-8 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100">-</button>
+                                    <span class="guest-count text-2xl w-8 text-center text-gray-800">1</span>
+                                    <button class="guest-btn plus text-2xl w-8 h-8 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full gold-bg text-white font-bold py-4 px-12 rounded-full hover:bg-opacity-90 transition-all text-xl">予約へ進む</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p class="text-xl font-bold mb-4 text-gray-800">stars' sakesalon</p>
+            <p>京都府京都市中京区二条通高倉西入ル松屋町55-1</p>
+            <p>TEL: 075-746-2422</p>
+            <div class="flex justify-center space-x-6 my-6">
+                <!-- SNSリンクのプレースホルダー -->
+                <a href="#" class="hover:gold-text transition-colors">Instagram</a>
+                <a href="#" class="hover:gold-text transition-colors">Facebook</a>
+            </div>
+            <p class="text-sm">&copy; 2025 stars' sakesalon. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

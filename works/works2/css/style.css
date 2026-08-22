@@ -1,0 +1,179 @@
+:root {
+    --accent-gold: #a3854f;
+    --light-gold: #d8c39a;
+    --ink: #1b1b1b;
+    --star-gold: #cf9f2e;
+    --star-gold-light: #f0c94e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    color: var(--ink);
+    position: relative;
+    background-color: #ffffff;
+}
+
+/* 星空をイメージした控えめな装飾レイヤー（スクロールで視差移動） */
+.star-field {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 140vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2.5px 2.5px at 8% 12%, var(--star-gold), transparent),
+        radial-gradient(3px 3px at 22% 38%, var(--star-gold-light), transparent),
+        radial-gradient(2.5px 2.5px at 38% 8%, var(--star-gold), transparent),
+        radial-gradient(3px 3px at 55% 28%, var(--star-gold-light), transparent),
+        radial-gradient(2.5px 2.5px at 70% 55%, var(--star-gold), transparent),
+        radial-gradient(3px 3px at 85% 15%, var(--star-gold-light), transparent),
+        radial-gradient(2.5px 2.5px at 95% 45%, var(--star-gold), transparent),
+        radial-gradient(2.5px 2.5px at 15% 70%, var(--star-gold-light), transparent),
+        radial-gradient(3px 3px at 45% 82%, var(--star-gold), transparent),
+        radial-gradient(2.5px 2.5px at 65% 90%, var(--star-gold-light), transparent),
+        radial-gradient(2px 2px at 30% 58%, var(--star-gold), transparent),
+        radial-gradient(2px 2px at 78% 72%, var(--star-gold-light), transparent);
+    background-repeat: repeat;
+    background-size: 480px 480px;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 3px rgba(207, 159, 46, 0.6));
+    animation: star-twinkle 4s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes star-twinkle {
+    from { opacity: 0.55; }
+    to { opacity: 0.9; }
+}
+
+/* ヒーローセクション スライドショー */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: image-fade 30s infinite;
+}
+
+.slide:nth-child(1) {
+    background-image: url('../images/hero001.jpg');
+    animation-delay: 0s;
+}
+.slide:nth-child(2) {
+    background-image: url('../images/hero002.jpg');
+    animation-delay: 10s;
+}
+.slide:nth-child(3) {
+    background-image: url('../images/hero003.jpg');
+    animation-delay: 20s;
+}
+
+@keyframes image-fade {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    33.33% { opacity: 1; }
+    38.33% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.gold-text {
+    color: var(--accent-gold);
+}
+.gold-bg {
+    background-color: var(--accent-gold);
+}
+.gold-border {
+    border-color: var(--accent-gold);
+}
+
+/* ロゴ */
+.logo-shine {
+    color: var(--ink);
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease-in-out;
+}
+.logo-shine:hover {
+    color: var(--accent-gold);
+}
+
+/* アクティブなナビゲーションリンク */
+.nav-active {
+    color: var(--accent-gold) !important;
+    font-weight: 700;
+}
+
+/* コンセプトセクションの背景画像 */
+#concept {
+    position: relative;
+    overflow: hidden;
+}
+#concept::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/concept-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.04;
+    z-index: 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+}
+.section-subtitle {
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--accent-gold);
+    margin-bottom: 4rem;
+    letter-spacing: 0.2em;
+}
+
+/* Reservation Form Styles */
+.calendar-day {
+    transition: all 0.2s ease-in-out;
+}
+.calendar-day:hover:not(.disabled) {
+    background-color: var(--accent-gold);
+    color: #ffffff;
+    border-radius: 8px;
+}
+.calendar-day.selected {
+    background-color: var(--accent-gold);
+    color: #ffffff;
+    border-radius: 8px;
+}
+.calendar-day.today .day-number {
+    border: 1px solid var(--accent-gold);
+    border-radius: 50%;
+}
+.calendar-day.disabled {
+    color: #c9c3ba;
+    cursor: not-allowed;
+}
+.availability-status {
+    font-size: 1rem;
+    margin-top: -2px;
+}
+.status-available { color: #4d8f6f; }
+.status-limited { color: #b8934a; }
+.status-full { color: #b5645a; }
